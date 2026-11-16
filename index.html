@@ -1,0 +1,2883 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anki Tréning – Prednášky</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-hover: #334155;
+      --primary: #38bdf8;
+      --primary-dark: #0284c7;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --border: #334155;
+      --again: #ef4444;
+      --hard: #f59e0b;
+      --good: #22c55e;
+      --easy: #3b82f6;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 24px 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 820px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      background: rgba(56, 189, 248, 0.15);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    /* Deck selection grid */
+    .decks-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .deck-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .deck-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      background: #253349;
+    }
+
+    .deck-date {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .deck-topics {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    .deck-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      font-size: 0.85rem;
+    }
+
+    .progress-pill {
+      background: rgba(34, 197, 94, 0.15);
+      color: #4ade80;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    /* Study view */
+    .hidden { display: none !important; }
+
+    .study-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .btn {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn:hover { background: var(--surface-hover); }
+
+    .controls-group {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--primary);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .flashcard {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      min-height: 340px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 600;
+      line-height: 1.55;
+      margin-bottom: 20px;
+      white-space: pre-line;
+    }
+
+    .options-box {
+      background: rgba(15, 23, 42, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-line;
+      margin-bottom: 20px;
+    }
+
+    .answer-section {
+      margin-top: 16px;
+      padding-top: 20px;
+      border-top: 2px dashed var(--border);
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .answer-label {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #4ade80;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .answer-text {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #4ade80;
+      white-space: pre-line;
+    }
+
+    .note-text {
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .action-area {
+      margin-top: 24px;
+    }
+
+    .btn-show {
+      width: 100%;
+      padding: 14px;
+      background: var(--primary);
+      color: #0f172a;
+      border: none;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .btn-show:hover { background: #7dd3fc; }
+
+    .rating-buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+
+    .rate-btn {
+      padding: 12px 8px;
+      border: none;
+      border-radius: 12px;
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .rate-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .rate-btn span { font-size: 0.75rem; font-weight: 500; opacity: 0.85; }
+
+    .rate-again { background: var(--again); }
+    .rate-hard { background: var(--hard); color: #0f172a; }
+    .rate-good { background: var(--good); color: #0f172a; }
+    .rate-easy { background: var(--easy); }
+
+    .finished-box {
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .finished-box h2 {
+      font-size: 1.6rem;
+      margin-bottom: 10px;
+      color: #4ade80;
+    }
+
+    .finished-box p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+
+    .shortcut-hint {
+      text-align: center;
+      margin-top: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+
+    .mode-picker{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 22px}
+    .mode-btn{flex:1;min-width:220px;padding:16px;text-align:left;background:var(--surface);color:var(--text);border:2px solid var(--border);border-radius:14px;cursor:pointer}
+    .mode-btn:hover,.mode-btn.selected{border-color:var(--primary);background:#253349}
+    .mode-btn strong{display:block;font-size:1.05rem;margin-bottom:5px}
+    .mode-btn span{color:var(--text-muted);font-size:.88rem;line-height:1.4}
+    .mode-status{color:var(--primary);font-size:.9rem;margin-bottom:12px}
+    .answer-option{display:block;width:100%;text-align:left;padding:13px 15px;margin:8px 0;border:1px solid var(--border);border-radius:10px;background:rgba(15,23,42,.55);color:var(--text);cursor:pointer;font-size:.98rem;line-height:1.45}
+    .answer-option:hover{border-color:var(--primary)}
+    .answer-option.selected{border-color:var(--primary);background:rgba(56,189,248,.15)}
+    .answer-option.correct{border-color:var(--good);background:rgba(34,197,94,.16)}
+    .answer-option.incorrect{border-color:var(--again);background:rgba(239,68,68,.15)}
+    .test-feedback{margin-top:14px;padding:12px 14px;border-radius:10px;line-height:1.5}
+    .test-feedback.correct{color:#86efac;background:rgba(34,197,94,.12)}
+    .test-feedback.incorrect{color:#fca5a5;background:rgba(239,68,68,.12)}
+    .test-actions{display:flex;gap:10px;margin-top:14px}
+    .test-actions button{flex:1}
+
+    @media (max-width: 540px) {
+      .rating-buttons { grid-template-columns: repeat(2, 1fr); }
+      .flashcard { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>🗂️ Anki Tréning <span class="badge" id="totalBadge">140 kartičiek</span></h1>
+      <button class="btn" id="resetAllBtn" title="Vynulovať uložený progres">Resetovať progres</button>
+    </header>
+
+    <!-- HOME VIEW: DATE SELECTION -->
+    <main id="homeView">
+      <p style="color: var(--text-muted); margin-bottom: 8px;">Najprv si vyber režim:</p>
+      <div class="mode-picker">
+        <button class="mode-btn selected" id="learningModeBtn" type="button"><strong>📖 Režim učenia</strong><span>Zobrazí otázku a po kliknutí iba správnu odpoveď.</span></button>
+        <button class="mode-btn" id="testModeBtn" type="button"><strong>✍️ Testovací režim</strong><span>Vyberieš jednu alebo viac správnych možností.</span></button>
+      </div>
+      <div class="mode-status" id="modeStatus">Aktívny režim: Učenie</div>
+      <p style="color: var(--text-muted); margin-bottom: 8px;">Teraz si vyber dátum prednášky:</p>
+      <div class="decks-grid" id="decksGrid"></div>
+    </main>
+
+    <!-- STUDY VIEW -->
+    <section id="studyView" class="hidden">
+      <div class="study-topbar">
+        <button class="btn" id="backBtn">← Späť na výber dátumu</button>
+        <div class="controls-group">
+          <button class="btn" id="shuffleBtn">🔀 Zamiešať</button>
+          <span class="badge" id="queueBadge">Zostáva: 0</span>
+        </div>
+      </div>
+
+      <div class="progress-bar-wrap">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+
+      <div class="flashcard" id="cardContainer">
+        <div>
+          <div class="card-meta">
+            <span id="cardLecture">Prednáška</span>
+            <span id="cardDate">Dátum</span>
+          </div>
+          <div class="question-text" id="questionText"></div>
+          <div class="options-box" id="optionsBox"></div>
+
+          <div class="answer-section hidden" id="answerSection">
+            <div class="answer-label">Správna odpoveď</div>
+            <div class="answer-text" id="answerText"></div>
+            <div class="note-text" id="noteText"></div>
+          </div>
+        </div>
+
+        <div class="action-area">
+          <button class="btn-show" id="showAnswerBtn">Zobraziť správnu odpoveď (Medzerník)</button>
+          <button class="btn-show hidden" id="nextLearningBtn">
+    Ďalšia otázka →
+</button>
+          <div id="testArea" class="hidden">
+            <div id="testOptions"></div>
+            <div class="test-actions">
+              <button class="btn-show" id="checkAnswerBtn" type="button">Potvrdiť odpoveď</button>
+              <button class="btn-show hidden" id="nextQuestionBtn" type="button">Ďalšia otázka →</button>
+            </div>
+            <div id="testFeedback" class="hidden"></div>
+          </div>
+          <div class="rating-buttons hidden" id="ratingButtons">
+            <button class="rate-btn rate-again" data-rate="again">Znova <span>[1] vráti sa</span></button>
+            <button class="rate-btn rate-hard" data-rate="hard">Ťažké <span>[2] o pár kariet</span></button>
+            <button class="rate-btn rate-good" data-rate="good">Dobré <span>[3] zvládnuté</span></button>
+            <button class="rate-btn rate-easy" data-rate="easy">Ľahké <span>[4] zvládnuté</span></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="flashcard finished-box hidden" id="finishedBox">
+        <h2>🎉 Balíček dokončený!</h2>
+        <p>Prešiel si všetky kartičky pre tento dátum.</p>
+        <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+          <button class="btn" id="restartDeckBtn">Trénovať tento dátum znova</button>
+
+        
+
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // =====================================================
+    // 1. DÁTA KARTIČIEK – TU BUDEŠ PRIDÁVAŤ NOVÉ OTÁZKY
+    // =====================================================
+
+    const CARDS_DATA = [
+
+  {
+    id: 1,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo treba urobiť v prípade, že pri školskej práci použijeme GUI?",
+    options: [
+      "a) Nahlásiť to na najbližšom PGO,",
+      "b) Jasne deklarovať využitie GUI,",
+      "c) Spomenúť to pri odovzdávaní práce pedagógovi,",
+      "d) Vôbec to neriešiť."
+    ],
+    a: "b) Jasne deklarovať využitie GUI"
+  },
+
+  {
+    id: 2,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ktoré dve tvrdenia správne vystihujú problémy spojené s učením v ML/AI?",
+    options: [
+      "a) Model môže zamieňať príčinu a dôsledok udalosti.",
+      "b) Pri učení môže nastať overlearning.",
+      "c) Každý ML model vždy správne rozpozná morálnu dilemu.",
+      "d) Problémom učenia je výhradne nedostatok výpočtového výkonu."
+    ],
+    a: "a), b)"
+  },
+
+  {
+    id: 3,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo znamená generatívna AI?",
+    options: [
+      "A) Umelá inteligencia, ktorá dokáže iba analyzovať a triediť existujúce údaje.",
+      "B) Umelá inteligencia, ktorá dokáže vytvárať nový obsah.",
+      "C) Umelá inteligencia, ktorá dokáže iba vyhľadávať informácie na internete."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 4,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo musí študent podľa opatrenia STU o používaní umelej inteligencie uviesť, ak pri písaní práce použil UI?",
+    options: [
+      "a) Za zoznamom literatúry uviesť časti textu vytvorené pomocou UI, spôsob využitia a použitý nástroj",
+      "b) Nič, ak text prejde antiplagiátorskou kontrolou",
+      "c) Stačí to ústne oznámiť vyučujúcemu",
+      "d) Použitie UI je pri písaní prác na STU úplne zakázané"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 5,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo znamená skratka AGI?",
+    options: [
+      "a) Augmented Guessing Intelligence",
+      "b) Artificial General Intelligence",
+      "c) Abstract Guiding Intelligence",
+      "d) Assorted General Intelligences"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 6,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo znamená pojem „data poisoning“ (otrávenie dát) v kontexte umelej inteligencie?",
+    options: [
+      "a) Útok, pri ktorom hacker preťaží server, na ktorom beží AI model, čím spôsobí jeho výpadok.",
+      "b) Úmyselná manipulácia alebo podvrhnutie trénovacích dát s cieľom zmeniť a zhoršiť budúce správanie AI modelu.",
+      "c) Vkladanie skrytých značiek (tzv. backdoor) do datasetu, aby model neskôr špecificky a chybne reagoval na určitý spúšťač.",
+      "d) Nakazenie počítača bežného používateľa malvérom prostredníctvom odpovede od chatbota."
+    ],
+    a: "b,c"
+  },
+
+  {
+    id: 7,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Vyberte, ktoré tvrdenia sú pravdivé:",
+    options: [
+      "a) Energetickú spotrebu AI treba posudzovať osobitne pre trénovanie, finetuning a inferenciu",
+      "b) Inferenciu je možné porovnávať na hardvéri Nvidia GTX a Apple Silicon",
+      "c) Dopad AI na prostredie sa týka iba trénovania modelov",
+      "d) Chladenie nemá vplyv na životné prostredie"
+    ],
+    a: "a, b"
+  },
+
+  {
+    id: 8,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo je morálna dilema?",
+    options: [
+      "a) Situácia, v ktorej nemáme dosť informácií, a preto sa nevieme rozhodnúť",
+      "b) Situácia, v ktorej si vyberáme medzi dobrým a zlým činom a správna voľba je zrejmá",
+      "c) Konflikt, v ktorom sa musíme rozhodnúť medzi dvoma alebo viacerými činmi a pre každý z nich máme morálne dôvody, no splniť môžeme len jeden",
+      "d) Situácia, v ktorej sa rozhodujeme podľa vlastného prospechu, nie podľa morálky"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 9,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Vyberte všetky správne odpovede: Ktoré z nasledujúcich pojmov označujú spôsoby strojového učenia?",
+    options: [
+      "a) supervised learning",
+      "b) semi-supervised learning",
+      "c) self-supervised learning",
+      "d) cognitive learning",
+      "e) deterministic learning"
+    ],
+    a: "a), b), c)"
+  },
+
+  {
+    id: 10,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Aké sú problémy spojené s učením?",
+    options: [
+      "a) cause & consequence, overlearning, moral dilema",
+      "b) machine learning, moral dilema, overlearning",
+      "c) neural network(NN), machine learning, overlearning\""
+    ],
+    a: "a"
+  },
+
+  {
+    id: 11,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Aká je hlavná etická dilema známa ako „Trolley problém“ v súvislosti s umelou inteligenciou? Vyberte 1 možnosť.",
+    options: [
+      "a)Rozhodnúť sa medzi rýchlosťou a bezpečnosťou pri vykonávaní úloh.",
+      "b)Vybrať najvhodnejší algoritmus na plánovanie trás autonómnych vozidiel.",
+      "c)AI musí rozhodnúť, či v kritickej situácii zachrániť väčší počet ľudí, aj keď to znamená ohroziť život jedného človeka."
+    ],
+    a: "C"
+  },
+
+  {
+    id: 12,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Etika AI – zneužitie AI: Vyberte pravdivé tvrdenia o autonómnych (smart) zbraniach.",
+    options: [
+      "a) Dokážu vyhľadať, vybrať a zasiahnuť cieľ bez priameho zásahu človeka",
+      "b) Etickým problémom je, že o ľudskom živote rozhoduje algoritmus a nie je jasné, kto nesie zodpovednosť",
+      "c) AI sa vo vojne využíva aj na výber cieľov (target selection)",
+      "d) Ich použitie je celosvetovo zakázané a všetky štáty tento zákaz dodržiavajú"
+    ],
+    a: "a), b), c)"
+  },
+
+  {
+    id: 13,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ktorá norma upravuje používanie AI pri písaní akademických prác na FEI STU?",
+    options: [
+      "a) Príkaz dekana č. 3/2023 / Usmernenie k používaniu nástrojov umelej inteligencie na FEI STU",
+      "b) Zákon č. 131/2002 Z. z. o vysokých školách",
+      "c) Medzinárodná technická norma ISO/IEC 22989:2022 pre umelú inteligenciu",
+      "d) Študijný poriadok Slovenskej technickej univerzity v Bratislave",
+      "e) Právny akt Európskej únie – Zákon o umelej inteligencii (AI Act)"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 14,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Skratka NN v spojení s AI znamená",
+    options: [
+      "a) normal network b) new network c) neural network d) net network"
+    ],
+    a: "C"
+  },
+
+  {
+    id: 15,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ako rieši morálne dilemy autonómnych vozidiel pri nevyhnutných nehodách nemecká Etická komisia pre automatizované a prepojené riadenie (2017), prvý vládny rámec pre túto oblasť?",
+    options: [
+      "A) Vozidlo má vždy chrániť predovšetkým svojich pasažierov, pretože si ho zakúpili a dôverujú mu.",
+      "B) Vozidlo má uprednostniť záchranu mladších ľudí pred staršími, pretože im zostáva viac rokov života.",
+      "C) Rozhodnutie má byť náhodné, aby sa predišlo akejkoľvek diskriminácii.",
+      "D) Pri nevyhnutných nehodách je zakázané rozlišovať obete podľa osobných charakteristík (napr. vek, pohlavie, fyzická či psychická konštitúcia), ochrana ľudského života má prednosť pred škodami na majetku a zvieratách a všeobecné naprogramovanie na minimalizáciu počtu zranených osôb môže byť ospravedlniteľné."
+    ],
+    a: "D)"
+  },
+
+  {
+    id: 16,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ako sa volá európsky zákon na reguláciu ai?",
+    options: [
+      "a - EU AI Act",
+      "b - AI Regulation",
+      "c - Risk AI"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 17,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Vyberte pravdivé tvrdenie:",
+    options: [
+      "a) Jednorazové trénovanie veľkého modelu spotrebuje zvyčajne menej energie ako jedna odpoveď modelu",
+      "b) Trénovanie veľkého modelu je energeticky veľmi náročné, no pri masovom používaní môže celková spotreba inferencie tiež výrazne narásť",
+      "c) Inference nespotrebúva žiadnu energiu",
+      "d) Finetuning je vždy náročnejší ako pôvodné trénovanie"
+    ],
+    a: "b"
+  },
+
+  {
+    id: 18,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ktoré tvrdenie najlepšie odlišuje prediction od reasoning?",
+    options: [
+      "a) Prediction odhaduje pravdepodobný výstup, zatiaľ čo reasoning zahŕňa odvodenie záveru z dostupných informácií a vzťahov",
+      "b) Prediction sa používa iba pri obrázkoch a reasoning iba pri texte",
+      "c) Medzi prediction a reasoning nie je žiadny významový rozdiel"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 19,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo môže AI zameniť pri probléme „cause & consequence“?",
+    options: [
+      "Farbu a tvar, Otázku a odpoveď, Príčinu a následok udalosti"
+    ],
+    a: "Príčinu a následok udalosti"
+  },
+
+  {
+    id: 20,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ako by mal študent správne pristupovať k využitiu generatívnej umelej inteligencie pri tvorbe textu diplomovej práce?",
+    options: [
+      "A) Môže text vygenerovaný AI vydávať za svoje vlastné originálne myšlienky, pretože AI je len nástroj.",
+      "B) Použitie AI musí byť zdokumentované a citované v súlade s metodickými pokynmi univerzity.",
+      "C) Používanie AI je v akademickom prostredí úplne zakázané a jeho detekcia systémom na kontrolu originality znamená okamžité vylúčenie bez ohľadu na kontext.",
+      "D) Študent nemusí uvádzať pomoc AI, ak text pred použitím vlastnými slovami prepísal (parfrázoval)."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 21,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ktorá z nasledujúcich situácií predstavuje morálnu dilemu pri použití AI?",
+    options: [
+      "a) Autonómne vozidlo si musí vybrať medzi ochranou posádky a minimalizáciou ujmy ľudí mimo vozidla",
+      "b) Model potrebuje dlhší čas na tréning",
+      "C) Databáza obsahuje duplicitné údaje",
+      "D) Senzor vozidla prestane odosielať dáta"
+    ],
+    a: "A"
+  },
+
+  {
+    id: 22,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo je halucinácia pri generatívnej AI alebo LLM?",
+    options: [
+      "a) situácia, keď model vytvorí informáciu, ktorá nemusí byť pravdivá",
+      "b) stav, keď model prestane odpovedať",
+      "c) chyba spôsobená poškodeným hardvérom",
+      "d) spôsob zrýchlenia generovania odpovedí"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 23,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo je to ai",
+    options: [
+      "a) machine learning",
+      "b) artifical android",
+      "c) air india"
+    ],
+    a: "Artifical inteligence"
+  },
+
+  {
+    id: 24,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "AI etika – etické teórie pri morálnych dilemách: Autonómne vozidlo je naprogramované tak, aby pri nevyhnutnej nehode vždy zvolilo manéver s čo najmenším počtom obetí, aj keď tým aktívne ohrozí iného človeka. Ktorý etický prístup tento princíp rozhodovania reprezentuje?",
+    options: [
+      "a) Utilitarizmus (konzekvencializmus), ktorý hodnotí čin podľa jeho dôsledkov a snaží sa minimalizovať celkovú ujmu",
+      "b) Deontologická etika (Kant), podľa ktorej sú niektoré činy zakázané bez ohľadu na ich dôsledky",
+      "c) Etika cností, ktorá hodnotí morálny charakter toho, kto koná",
+      "d) Etický egoizmus, podľa ktorého je správne to, čo je v prospech toho, kto koná"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 25,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Vyberte všetky správne tvrdenia o etických princípoch umelej inteligencie:",
+    options: [
+      "a) Transparentnosť znamená, že rozhodnutie alebo fungovanie AI systému možno primerane vysvetliť.",
+      "b) Spravodlivosť zahŕňa snahu minimalizovať neodôvodnenú diskrimináciu.",
+      "c) Zodpovednosť za rozhodnutie možno vždy úplne preniesť na samotný algoritmus.",
+      "d) Ochrana súkromia sa týka iba údajov, ktoré používateľ zverejnil na internete."
+    ],
+    a: "a), b)"
+  },
+
+  {
+    id: 26,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo predstavuje problém zodpovednosti pri používaní umelej inteligencie?",
+    options: [
+      "a) Určenie, kto nesie zodpovednosť za následky rozhodnutí alebo činnosti AI systému",
+      "b) Určenie maximálnej rýchlosti, akou dokáže AI spracovať údaje",
+      "c) Výber programovacieho jazyka použitého na vytvorenie AI systému",
+      "d) Určenie veľkosti databázy používanej systémom"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 27,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo podľa Opatrenia č. 1/2024 - O (Používanie umelej inteligencie na STU v Bratislave) znamená skratka GUI?",
+    options: [
+      "a) Grafické používateľské rozhranie (Graphical User Interface) na ovládanie softvérových aplikácií.",
+      "b) Generatívna umelá inteligencia schopná pomáhať vytvárať nový obsah vo forme textov, počítačových programov, obrazu a videa.",
+      "c) Globálna univerzitná infraštruktúra pre správu a ukladanie akademických dát."
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 28,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čo vyjadruje pojem preučenie (overlearning / overfitting) AI modelu?",
+    options: [
+      "a) Model sa naučil tréningové dáta naspamäť aj s ich šumom, preto zlyháva pri nových dátach., b) Model trénoval príliš dlho, čím získal schopnosť spracovávať nové údaje oveľa rýchlejšie., c) Model dosiahol úplnú autonómiu a dokáže fungovať bez potreby akýchkoľvek vstupných dát."
+    ],
+    a: "a) je správna odpoveď"
+  },
+
+  {
+    id: 29,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Ake tvrdenie o vplyve na životne prostredie nesuvisi s AI",
+    options: [
+      "a) Spotreba energie",
+      "b) Spotreba vody, v regione pre chladenie",
+      "c) Vpliv na ekologiu ma iba faza učenia (lerning), faza použivania nema vpliv",
+      "d) Zvyšenie elektronickeho odpadu"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 30,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Čím sa zaoberá California AI Transparency Act?",
+    options: [
+      "A) Reguláciou cien AI nástrojov v Kalifornii",
+      "B) Povinnosťou transparentne označovať AI-generovaný obsah a umožniť overenie jeho pôvodu",
+      "C) Zákazom používania generatívnej AI vo verejnom sektore",
+      "D) Licencovaním všetkých AI vývojárov pôsobiacich v Kalifornii"
+    ],
+    a: "B)"
+  },
+
+  {
+    id: 31,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Na ktorý z nasledovných úkonov nie je možné použiť AI pri písaní diplomovej práce:",
+    options: [
+      "a) tvorba kódu pre vyzobrazenie dát",
+      "b) formulácia pôvodných myšlienok",
+      "c) tvorba obrázkov",
+      "d) úpravy a reformulácie textu"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 32,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Vyberte, ktoré z nasledujúcich situácií môžu predstavovať neetické využitie umelej inteligencie v školskom prostredí.",
+    options: [
+      "a) Použitie AI na precvičovanie učiva a vysvetlenie nejasných pojmov",
+      "b) Využitie AI na zhrnutie verejne dostupného článku",
+      "c) Využitie AI pri tvorbe záverečnej práce a následné odovzdanie bez uvedenia spôsobu vzniku",
+      "d) Použitie AI pri hľadaní odbornej literatúry bez následného overenia získaných informácií"
+    ],
+    a: "c), d)"
+  },
+
+  {
+    id: 33,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Virtuálny robot v tvare pavúka má prejsť vzdialenosť s čo najmenším počtom krokov (definovaných ako dotyk chodidla so zemou). Robot sa prevráti na chrbát a kĺže sa, čím dosiahne cieľ bez jediného dotyku chodidiel. Aký problém pri tréningu AI tento príklad ilustruje?",
+    options: [
+      "a) Problém miznúceho gradientu (Vanishing Gradient Problem) pri hlbokých sieťach.",
+      "b) Nesprávnu špecifikáciu funkcie odmeny (Reward Hacking).",
+      "c) Katastrofické zabúdanie (Catastrophic Forgetting) pri prechode do nového prostredia.",
+      "d) Pretrénovanie modelu (Overfitting) na špecifické fyzikálne parametre simulácie."
+    ],
+    a: "b"
+  },
+
+  {
+    id: 34,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "Prečo je dôležité regulovať vývoj a používanie AI?",
+    options: [
+      "a) Aby sa zabezpečilo, že AI nebude ohrozovať ľudské práva a bezpečnosť",
+      "b) Regulácie bránia rozvoju inovácií a treba sa im vyhnúť",
+      "c) AI nepotrebuje regulácie, pretože sa vyvíja sama\""
+    ],
+    a: "a"
+  },
+
+  {
+    id: 35,
+    date: "2026-09-29",
+    lecture: "(A) AI etika",
+    q: "S akým problémom sa stretávame pri programovaní AI systémov pre autonómne vozidlá?",
+    options: [
+      "a) Etické rozhodovanie v kritických situáciách (napríklad medzi ochranou pasažierov a minimalizáciou rizika pre ostatných účastníkov premávky)",
+      "b) Zabezpečenie presnosti AI pri rozpoznávaní objektov",
+      "c) Zabezpečenie stabilnej komunikácie vozidla s internetom a ostatnými systémami",
+      "d) Potreba veľkého množstva tréningových dát"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 36,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Koľko personalít obsahuje Myers-Briggs Type Indicator?",
+    options: [
+      "a) 4",
+      "b) 8",
+      "c) 12",
+      "d) 16"
+    ],
+    a: "d)"
+  },
+
+  {
+    id: 37,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Kto zaviedol pojmy introverzia a extraverzia?",
+    options: [
+      "a) Carl Gustav Jung v diele Psychologické typy (1921) b) Sigmund Freud v knihe Výklad snov (1900) c) Hans Eysenck v knihe Rozmery osobnosti (1947)"
+    ],
+    a: "A"
+  },
+
+  {
+    id: 38,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Kam sa pozerá extrovertný IT-čkár, keď sa rozpráva s introvertom?",
+    options: [
+      "a) Na topánky introverta.",
+      "b) Do očí introverta.",
+      "c) Nepozerá sa naňho, píše mu správu.",
+      "d) Aktívne s ním komunikuje."
+    ],
+    a: "a), c)"
+  },
+
+  {
+    id: 39,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Čo vyjadruje dimenzia Thinking/Feeling?",
+    options: [
+      "A) Poriadok vs. spontánnosť",
+      "B) Praktickosť vs. kreativita",
+      "C) Rozhodovanie hlavou vs. srdcom",
+      "D) Zdroj energie"
+    ],
+    a: "C)"
+  },
+
+  {
+    id: 40,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Co znamena Top 5 v CliftonStrengths?",
+    options: [
+      "a) Pat oblasti, v ktorych ma clovek najvacsie slabiny",
+      "b) Pat najvyraznejsich talentov cloveka",
+      "c) Pat vlastnosti, ktore maju vsetci ludia rovnake",
+      "d) Pat osobnostnych typov, do ktorych moze clovek patrit"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 41,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Čo v typológii MBTI určuje dimenzia Zmyslový alebo intuitívny?",
+    options: [
+      "A) Odkiaľ človek čerpá energiu",
+      "B) Či človek preferuje poriadok a plán, alebo spontánnosť a flexibilitu",
+      "C) Či je človek zameraný prakticky alebo kreatívne",
+      "D) Či človek rozmýšľa hlavou alebo srdcom"
+    ],
+    a: "C) Či je človek zameraný prakticky alebo kreatívne"
+  },
+
+  {
+    id: 42,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Koľko talentových tém rozlišuje CliftonStrengths?",
+    options: [
+      "a) 16",
+      "b) 24",
+      "c) 34",
+      "d) 48"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 43,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Vyberte všetky pravdivé tvrdenia o Myers-Briggs Type Indicator (MBTI).",
+    options: [
+      "a) Rozdeľuje ľudí do 16 osobnostných typov na základe štyroch dimenzií",
+      "b) Vychádza z teórie psychologických typov Carla Gustava Junga",
+      "c) Je klinický nástroj určený na diagnostiku porúch osobnosti",
+      "d) Jednou z jeho dimenzií je extroverzia – introverzia"
+    ],
+    a: "a, b, d"
+  },
+
+  {
+    id: 44,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ako je najvhodnejšie uviesť svoje platové očakávania na pracovnom pohovore?",
+    options: [
+      "a) Uviesť presnú sumu",
+      "b) Uviesť platové rozpätie (rozsah)",
+      "c) Nechať rozhodnutie výlučne na zamestnávateľa",
+      "d) Vyhnúť sa otázke o plate"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 45,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Koľko typov osobnosti je podľa Process Communication Model (PCM) zastúpených v každom človeku?",
+    options: [
+      "A) 4",
+      "B) 5",
+      "C) 6",
+      "D) 9",
+      "E) 16"
+    ],
+    a: "C"
+  },
+
+  {
+    id: 46,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Vyberte pravdivé tvrdenia o tomto modeli.",
+    options: [
+      "a) Rozlišuje 6 typov osobnosti (napr. Thinker, Harmonizer, Rebel, Promoter, Persister, Imaginer)",
+      "b) Každý človek má v sebe zastúpené všetky typy, líši sa len ich poradie a miera",
+      "c) Model rozlišuje základný typ (base) a aktuálnu fázu (phase)",
+      "d) Každý človek patrí výlučne do jedného typu a ostatné u neho nie sú zastúpené",
+      "e) Ide o model s 16 typmi osobnosti"
+    ],
+    a: "a, b, c"
+  },
+
+  {
+    id: 47,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktoré z nasledujúcich možností najviac prispieva k efektívnemu rozvoju osobnosti?",
+    options: [
+      "a)Stanovenie osobných cieľov",
+      "b)Porovnávanie sa s ostatnými",
+      "c)Učenie sa novým zručnostiam"
+    ],
+    a: "a)c)"
+  },
+
+  {
+    id: 48,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorých päť osobnostných čŕt zahŕňa model Big Five?",
+    options: [
+      "a) Neurotizmus, Extraverzia, Otvorenosť, Prívetivosť, Svedomitosť",
+      "b) Inteligencia, Kreativita, Motivácia, Empatia, Komunikácia",
+      "c) Introverzia, Dominancia, Agresivita, Sebavedomie, Disciplína",
+      "d) Myslenie, Cítenie,Intuícia, Vnímanie, Pamäť"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 49,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Na teórii ktorého psychológa je MBTI založené?",
+    options: [
+      "a) Sigmund Freud",
+      "b) Carl Gustav Jung",
+      "c) Ivan Pavlov",
+      "d) Abraham Maslow"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 50,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorá z nasledujúcich možností je najvhodnejšia pri diskusii o plate počas pracovného pohovoru?",
+    options: [
+      "a) Vyhnúť sa téme platu za každú cenu.",
+      "b) Požiadať o čo najvyšší plat bez ohľadu na pracovnú náplň.",
+      "c) Súhlasiť s akoukoľvek ponukou bez otázok.",
+      "d) Zistiť platové rozpätie pozície a diskutovať o odmeňovaní na základe skúseností a zodpovedností."
+    ],
+    a: "d"
+  },
+
+  {
+    id: 51,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorá Myers-Briggs osobnosť patrí do inej kategórie ako ostatné tri?",
+    options: [
+      "a) Logistik (ISTJ)",
+      "b) Konzul (ESFJ)",
+      "c) Zabávač (ESFP)",
+      "d) Obranca (ISFJ)"
+    ],
+    a: "C"
+  },
+
+  {
+    id: 52,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorý MBTI typ sa označuje ako “Executive” (Vedúci) a je známy výborným organizovaním a je neprekonateľný v riadení vecí a ľudí?",
+    options: [
+      "a) ISFJ",
+      "b) INTP",
+      "c) ESTJ",
+      "d) ESTP"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 53,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorý test na zistenie silných stránok sa spomínal na prednáške?",
+    options: [
+      "A) MBTI,",
+      "B) DiSC,",
+      "C) HIGH5 Test,",
+      "D) HEXACO ,"
+    ],
+    a: "Správna odpoveď: C) HIGH5 Test"
+  },
+
+  {
+    id: 54,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Vyberte správne tvrdenia o modeloch osobnosti:",
+    options: [
+      "a) PCM pracuje so 6 typmi osobnosti.",
+      "b) V PCM má človek iba jeden typ osobnosti.",
+      "c) CliftonStrengths určuje Top 5 silných stránok.",
+      "d) CliftonStrengths obsahuje 34 tém.",
+      "e) CliftonStrengths diagnostikuje psychické poruchy."
+    ],
+    a: "a), c), d)"
+  },
+
+  {
+    id: 55,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktoré tvrdenie o človeku najviac vystihuje introverta?",
+    options: [
+      "A) Človek, ktorý získava energiu najmä zo spoločnosti iných ľudí.",
+      "B) Človek, ktorý získava energiu najmä z času stráveného osamote.",
+      "C) Človek, ktorý sa vyhľadáva komunikácii s neznámimi ľudmi."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 56,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Kto je autorom diela „Psychological Types“ z roku 1923?",
+    options: [
+      "A) Sigmund Freud",
+      "B) Carl Jung",
+      "C) Abraham Maslow",
+      "D) Hans Eysenck"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 57,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Čo najlepšie vystihuje rozdiel medzi introverziou a extraverziou?",
+    options: [
+      "a) Rozdiel v tom, odkiaľ človek typicky čerpá energiu a na čo zameriava svoju pozornosť.",
+      "b) Rozdiel v tom, či človek uprednostňuje samostatnú prácu alebo prácu v tíme.",
+      "c) Rozdiel medzi človekom, ktorý vie komunikovať, a človekom, ktorý nevie komunikovať.",
+      "d) Rozdiel v dosiahnutom vzdelaní."
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 58,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorá kategorizácia osobnosti rozpoznáva najviac typov?",
+    options: [
+      "a) DiSC, b) Myers-Briggs Type Indicator, c) Big Five, d) Typológia podľa Carla Gustava Junga"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 59,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Vyberte jeden spôsob, ktorý je ideálny pri vyjednávaní platu na pohovore?",
+    options: [
+      "a) Zvoliť jedno číslo, ktoré je váš ideálny plat.",
+      "b) Uviesť platové rozpätie, ktoré zohľadňuje minimálnu a maximálnu predstavu.",
+      "c) Neuvádzať platové očakávania a čakať, kým zamestnávateľ navrhne sumu."
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 60,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Prečo je podľa Viktora Kostického dôležité dobre sa pripraviť, keď žiadate šéfa o zvýšenie platu?",
+    options: [
+      "a) Pretože šéf o tom často nerozhoduje sám – v skutočnosti ho posielate vyjednávať váš plat u jeho šéfa",
+      "b) Pretože šéf má zákonnú povinnosť zvýšenie odmietnuť",
+      "c) Pretože o plate rozhoduje výlučne personálne oddelenie bez šéfa",
+      "d) Pretože zvýšenie platu je možné len pri zmene pozície"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 61,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Čo je hlavným cieľom a myšlienkou metodiky CliftonStrengths od spoločnosti Gallup?",
+    options: [
+      "A) Diagnostika a liečba psychických porúch, úzkostných stavov a traumy.",
+      "B) Identifikácia a rozvoj prirodzených talentov a silných stránok človeka, aby ich mohol efektívne využívať.",
+      "C) Meranie všeobecného IQ a logického myslenia na účely prijímacích pohovorov",
+      "D) Určenie ideálneho politického alebo občianskeho smerovania človeka na základe jeho morálnych hodnôt."
+    ],
+    a: "B)"
+  },
+
+  {
+    id: 62,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Z oblasti modelov správania (DISC): Metodika DISC je populárny nástroj na hodnotenie správania sa ľudí v pracovnom prostredí. Koľko základných typov (kvadrantov) osobnosti tento model rozoznáva?",
+    options: [
+      "a) 4",
+      "b) 5",
+      "c) 9",
+      "d) 16"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 63,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorá vlastnosť podľa modelu Big Five má tendenciu s pribúdajúcim vekom narastať?",
+    options: [
+      "A) Neuroticizmus",
+      "B) Svedomitosť",
+      "C) Impulzivita",
+      "D) Extraverzia"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 64,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktorá dimenzia Veľkej päťky opisuje sklon k úzkosti a emočnej nestabilite?",
+    options: [
+      "A) Prívetivosť",
+      "B) Svedomitosť",
+      "C) Neuroticizmus",
+      "D) Extraverzia"
+    ],
+    a: "C"
+  },
+
+  {
+    id: 65,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Otázka: Na čo sa primárne zameriavajú testy CliftonStrengths a HIGH5?",
+    options: [
+      "A) Na tvoje slabé stránky, ktoré je potrebné odstrániť",
+      "B) Na tvoje silné stránky a prirodzené talenty",
+      "C) Na meranie tvojej inteligencie (IQ)"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 66,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktoré štyri dvojice osobnostných preferencií skúma Myers-Briggs Type Indicator (MBTI), ktorý vychádza z teórie Carla Junga?",
+    options: [
+      "a) Inteligencia, kreativita, pamäť a správanie",
+      "b) Introvert/Extrovert, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving",
+      "c) Optimista/Pesimista, Pokojný/Nervózny, Milý/Prísny, Aktívny/Pasívny",
+      "d) Sangvinik, Cholerik, Melancholik, Flegmatik"
+    ],
+    a: "b) Introvert/Extrovert, Sensing/Intuition, Thinking/Feeling, Judging/Perceiving"
+  },
+
+  {
+    id: 67,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Vyberte nepravdivé tvrdenie:",
+    options: [
+      "a) Na pohovore existuje fráza, ktorá zvyšuje úspešnosť vyjednania platu",
+      "b) Žiadosť o zvýšenie platu patrí do fázy V práci",
+      "c) Odchod s odstupným patrí do fázy Začiatok",
+      "d) Vyjednávanie platu u šéfa znamená, že on ho vyjednáva u svojho šéfa"
+    ],
+    a: "c"
+  },
+
+  {
+    id: 68,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Z ktorej teórie vychádza typológia MBTI (16 typov)?",
+    options: [
+      "a) Hippokrates",
+      "b) Jungova teória psychologických typov",
+      "c) Freudova psychoanalýza",
+      "d) Big Five"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 69,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Čo o vyjednávaní v práci platí pri žiadosti o zvýšenie platu?",
+    options: [
+      "a) Keď vyjednávate plat u šéfa, v skutočnosti ho posielate vyjednávať váš plat u jeho šéfa",
+      "b) Šéf o zvýšení platu vždy rozhoduje sám a okamžite",
+      "c) O zvýšenie platu je vhodné žiadať iba na pohovore",
+      "d) Plat sa po nástupe do práce už nedá vyjednať"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 70,
+    date: "2026-10-13",
+    lecture: "(B) Rozvoj osobnosti",
+    q: "Ktoré priradenie testu osobnosti a počtu typov, ktoré rozlišuje, je správne?",
+    options: [
+      "a) MBTI (Myers–Briggs) – 4 typy osobnosti",
+      "b) DISC – 4 štýly správania",
+      "c) Enneagram – 16 typov osobnosti"
+    ],
+    a: "b"
+  },
+
+  {
+    id: 71,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo je Applicant Tracking System (ATS)?",
+    options: [
+      "a) Softvér, ktorý zbiera a triedi životopisy a automaticky ich filtruje podľa požiadaviek pozície, b) Online test, ktorým firma overuje znalosti uchádzačov, c) Sociálna sieť, na ktorej si ľudia budujú profesijný profil a nadväzujú pracovné kontakty"
+    ],
+    a: "A"
+  },
+
+  {
+    id: 72,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo znamená pojem IT outsourcing?",
+    options: [
+      "a) Zadávanie IT služieb alebo činností externej spoločnosti.",
+      "b) Prenájom počítačového hardvéru iným firmám.",
+      "c) Zamestnávanie výhradne interných IT pracovníkov.",
+      "d) Presunutie vybraných IT činností na externého poskytovateľa."
+    ],
+    a: "a), d)"
+  },
+
+  {
+    id: 73,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorý spôsob formátovania životopisu (CV) zabezpečí jeho dobrú čitateľnosť pre personalistov aj AI systémy (ATS)?",
+    options: [
+      "a) Vkladanie informácií do obrázkov a grafov.",
+      "b) Používanie čo najviac rôznych fontov a farieb.",
+      "c) Používanie prehľadných sekcií, štandardných názvov a jednoduchého formátovania.",
+      "d) Vynechanie kľúčových slov súvisiacich s pracovnou pozíciou.",
+      "e) Uvádzanie pracovných skúseností bez časového zoradenia."
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 74,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo pri tvorení životopisu zvyšuje šance na prijatie do práce?",
+    options: [
+      "A) použitie prvej šablony na profesii",
+      "B) použitie zložitých grafických prvkov",
+      "C) urobiť životopis ktorý je čitateľný umelou inteligenciou",
+      "D) posielanie jedného univerzálneho životopisu na každú pracovnú ponuku"
+    ],
+    a: "C)"
+  },
+
+  {
+    id: 75,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktoré dve skúsenosti je vhodné uviesť v CV aj mimo klasických pracovných skúseností?",
+    options: [
+      "a) Brigády a stáže.",
+      "b) Dobrovoľníctvo a spoločenskú angažovanosť.",
+      "c) Súkromné rodinné záležitosti.",
+      "d) Osobné finančné záväzky."
+    ],
+    a: "a), b)"
+  },
+
+  {
+    id: 76,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Pri spracovaní životopisu kandidáta pomocou ATS systému dochádza k automatickej analýze obsahu dokumentu. Ktoré údaje ATS najčastejšie vyhodnocuje pri porovnávaní kandidáta s požiadavkami pracovnej pozície?",
+    options: [
+      "a) Odborné zručnosti",
+      "b) Pracovné skúsenosti a dĺžku praxe",
+      "c) Dosiahnuté vzdelanie a certifikácie",
+      "d) Obľúbenú farbu kandidáta",
+      "e) Výpis známok zo strednej školy"
+    ],
+    a: "a,b,c"
+  },
+
+  {
+    id: 77,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Otázka: Ktorý spôsob umožňuje uchádzačovi úplne obísť automatický systém na triedenie životopisov (ATS)?",
+    options: [
+      "a) vložiť do životopisu skryté kľúčové slová bielym písmom",
+      "b) networking, teda získať pozíciu cez osobné kontakty a odporúčania",
+      "c) poslať životopis vo forme obrázka",
+      "d) poslať žiadosť na tú istú pozíciu viackrát"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 78,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo je najdôležitejšie uviesť v životopise pri popise pracovných skúseností v oblasti informatiky a programovania?",
+    options: [
+      "a) Iba názov zamestnávateľa a pracovnú pozíciu",
+      "b) Osobné záľuby a mimoškolské aktivity",
+      "c) Popis projektov, úlohy v tíme, a použité technológie",
+      "d) Počet hodín odpracovaných na projekte"
+    ],
+    a: "c"
+  },
+
+  {
+    id: 79,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Aký je hlavný prínos uvádzania merateľných výsledkov projektov v IT životopise?",
+    options: [
+      "A) Umožňujú nahradiť informácie o použitých technológiách.",
+      "B) Pomáhajú zamestnávateľovi posúdiť konkrétny prínos uchádzača pre projekt.",
+      "C) Zaručujú úspešné absolvovanie pracovného pohovoru.",
+      "D) Slúžia predovšetkým na predĺženie životopisu."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 80,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Aký je jeden z kľúčových trendov pri tvorbe moderného životopisu (CV) na úspešné prekonanie prvotného výberu?",
+    options: [
+      "A) Uvádzanie všetkých pracovných skúseností od strednej školy na 3 až 4 stranách, aby mal zamestnávateľ kompletný prehľad.",
+      "B) Prispôsobenie CV na mieru konkrétnej pozícii a dizajnu dizajnu čo používa daná firma, a čitateľne pre AI cez niečo ako Overleaf.",
+      "C) Vynechanie akejkoľvek kontaktnej osoby a sociálnych sietí, pričom sa dôraz kladie výhradne na poštovú adresu a rodinný stav."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 81,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo zvyšuje hodnotu životopisu?",
+    options: [
+      "Možnosti: a) záľuby, b) dobrovoľníctvo, c) pracovné skúsenosti, d) spoločenská angažovanosť, e) všetky uvedené"
+    ],
+    a: "Správna odpoveď: všetky (e)"
+  },
+
+  {
+    id: 82,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo v reálnom svete najrýchlejšie otvorí dvere na pracovný pohovor?",
+    options: [
+      "a) Interné odporúčanie / známosť vo vedení",
+      "b) Relevantná prax a projekty",
+      "c) Špičkový profil a CV",
+      "d) Červený diplom z technickej univerzity"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 83,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorý program / webová stránka je odporúčaná na tvorbu CV aby prešlo ATS ?",
+    options: [
+      "a) Canva",
+      "b) Overleaf",
+      "c) Profesia"
+    ],
+    a: "Overleaf"
+  },
+
+  {
+    id: 84,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo NEPATRÍ medzi tooly, ktoré vedia pomôcť s formovaním CV (životopisu)?",
+    options: [
+      "a) Canva",
+      "b) Europass",
+      "c) Kickresume",
+      "d) GenerateCV"
+    ],
+    a: "d.)"
+  },
+
+  {
+    id: 85,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Aký je problém pri grafických životopisoch ?",
+    options: [
+      "a) AI nevie správne prečítať životopis kvôli obrázkom",
+      "b) Grafické životopisy sú vždy dlhšie ako dve strany a personalisti ich nečítajú",
+      "c) Grafické životopisy sa nedajú uložiť vo formáte PDF",
+      "d) Grafické životopisy nie je možné vytlačiť, pretože majú príliš veľa farieb"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 86,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Prečo sa v moderných vizuáloch životopisov kladie veľký dôraz na tzv. \"white space\" (prázdny priestor)?",
+    options: [
+      "A) Slúži výhradne na to, aby si personalista mohol robiť do vytlačeného CV poznámky.",
+      "B) Zvyšuje čitateľnosť, vizuálnu prehľadnosť a znižuje kognitívnu záťaž HR špecialistu pri rýchlom skenovaní textu.",
+      "C) Ide o chybu pri exporte do PDF, ktorej by sa malo predchádzať.",
+      "D) Šetrí farbu v tlačiarni pri tlači dokumentu."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 87,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktoré odvetvie malo v roku 2021 najviac pracovných ponúk?",
+    options: [
+      "a) informatika",
+      "b) poisťovníctvo",
+      "c) strojárstvo",
+      "d) manažment kvality"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 88,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo znamená skratka ATS?",
+    options: [
+      "a) Automatic Technical System",
+      "b) Applicant Tracking System",
+      "c) Advanced Training Software",
+      "d) Application Testing Service"
+    ],
+    a: "b."
+  },
+
+  {
+    id: 89,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo znamená „dôkaz kompetencie“ (proof-of-work) pri uchádzaní sa o prácu?",
+    options: [
+      "A) Zoznam pracovných pozícií, o ktoré má uchádzač záujem.",
+      "B) Vlastné hodnotenie úrovne odborných znalostí a schopností.",
+      "C) Konkrétna ukážka práce, ktorá preukazuje schopnosti uchádzača.",
+      "D) Prehľad technológií, ktoré sa uchádzač plánuje naučiť."
+    ],
+    a: "c"
+  },
+
+  {
+    id: 90,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Trh práce – životopis a ochrana osobných údajov: Ktoré údaje sa podľa prednášky odporúča uviesť v časti „Osobné údaje“ v životopise? Vyberte všetky správne.\nMožnosti:",
+    options: [
+      "a) Meno a priezvisko",
+      "b) Telefónne číslo",
+      "c) E-mail",
+      "d) Rodné číslo",
+      "e) Tematické sociálne siete (napr. LinkedIn, GitHub)"
+    ],
+    a: "a b c d e"
+  },
+
+  {
+    id: 91,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Prečo môže byť networking účinným doplnkom tradičného uchádzania sa o zamestnanie?",
+    options: [
+      "A) Umožňuje získať informácie o pracovných príležitostiach a nadviazať priame profesionálne kontakty.",
+      "B) Úplne odstraňuje potrebu preukazovať odborné schopnosti.",
+      "C) Zabezpečuje automatické prijatie uchádzača bez výberového konania.",
+      "D) Nahrádza potrebu získavania pracovných skúseností."
+    ],
+    a: "A"
+  },
+
+  {
+    id: 92,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorá formulácia skúsenosti v CV zodpovedá profesionálnemu popisu s biznis dopadom?",
+    options: [
+      "a) „Riešil som výpadky produkcie a zrýchľoval web.“",
+      "b) „Viedol som riešenie výpadku, odhalil chybu v AWS a znížil latenciu zo 4 minút na menej ako 1 sekundu.“",
+      "c) „Mám bohaté skúsenosti s optimalizáciou výkonu aplikácií.“",
+      "d) „Podieľal som sa na rôznych projektoch v tíme.“"
+    ],
+    a: "b"
+  },
+
+  {
+    id: 93,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo je LinkedIn a aký je jeho hlavný účel?",
+    options: [
+      "a) Profesijná sociálna sieť, označovaná aj ako „online networkingová kaviareň“, určená na budovanie pracovných kontaktov, prezentáciu odborných skúseností a osobnej značky",
+      "b) Platforma určená výhradne na neformálnu komunikáciu a zdieľanie súkromného obsahu",
+      "c) Internetový portál slúžiaci výlučne na tvorbu a automatické vyhodnocovanie životopisov"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 94,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Čo sa najčastejšie skloňuje pri nováčikoch vo firme, hneď po prac. skúsenostiach a aktuálnych povinností?",
+    options: [
+      "a) Záľuby",
+      "b) Znalosť jazykov",
+      "c) Organizačné skúsenosti"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 95,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Vyberte, čo je hlavným cieľom budovania osobného brandu pri hľadaní zamestnania alebo podnikateľských príležitostí?",
+    options: [
+      "a) Vytvoriť čo najväčšiu online komunitu bez ohľadu na jej zameranie.",
+      "b) Prezentovať sa ako odborník, ktorý ovláda čo najviac technológií.",
+      "c) Vybudovať si rozpoznateľnú a dôveryhodnú profesionálnu identitu, ktorá ukazuje hodnotu, ktorú prinášam.",
+      "d) Zabezpečiť, aby bol môj životopis vizuálne zaujímavejší ako životopisy ostatných."
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 96,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorá z nasledujúcich aktivít najviac prispieva k budovaniu profesionálnej značky na LinkedIn?",
+    options: [
+      "a) Pravidelná aktualizácia profilu a rozvíjanie profesionálnych kontaktov",
+      "b) Pravidelné zverejňovanie príspevkov bez ohľadu na ich odbornú relevantnosť",
+      "c) Rozširovanie siete kontaktov výlučne na základe počtu sledovateľov"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 97,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Životopis ideálny pre AI/ATS je čisto textový. Aký problém to spôsobuje pri čítaní človekom?",
+    options: [
+      "A) Pôsobí nevýrazne",
+      "B) Je hustý a ťažko sa číta",
+      "C) Človek ho nedokáže otvoriť",
+      "D) Nijaký, človeku aj ATS vyhovuje rovnaký formát"
+    ],
+    a: "A,B"
+  },
+
+  {
+    id: 98,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Aký je hlavný problém so životopismi.",
+    options: [
+      "A) ATS vyhodnotí všetky CV kratšie ako 5 strán ako nedostatočne",
+      "B) väčšina firiem požaduje CV v papierovej forme",
+      "C) ľudia robia životopisy pre ľudí(s grafickými prvkami) ktoré ATS bezohľadní (správna odpoveď)",
+      "D) Povinnosť priložiť odkaz na osobný TikTok profil, bez ktorého súbor automaty okamžite zamietnu"
+    ],
+    a: "C"
+  },
+
+  {
+    id: 99,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Nezávislá konzultantka chce získať klientov medzi menšími e-shopmi. Momentálne sa prezentuje ako „expertka na marketing, stratégiu, predaj, sociálne siete a rast“. Ktorá zmena by jej najviac pomohla odlíšiť sa?",
+    options: [
+      "A. Pridať ešte viac oblastí, aby oslovila čo najširší trh.",
+      "B. Zamerať svoje posolstvo na konkrétny typ klienta a problém, ktorý rieši, a podložiť ho relevantným príkladom alebo výsledkom.",
+      "C. Použiť výraznejšie farby a viac sloganov, aj keď nie je jasné, aký výsledok ponúka.",
+      "D. Sľúbiť každému klientovi rovnaké percentuálne zvýšenie predaja."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 100,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktore z nasledujucich informacii patria medzi relevantne sucasti kvalitne spracovaneho zivotopisu (CV)? Vyberte vsetky spravne odpovede.",
+    options: [
+      "a) Osobne a kontaktne udaje, vzdelanie a pracovne skusenosti.",
+      "b) Strucny profesionalny profil (BIO), ktory predstavuje kandidata a jeho silne stranky.",
+      "c) Relevantne projekty, staze, dobrovolnictvo a dalsie aktivity, ktore preukazuju schopnosti kandidata.",
+      "d) Podrobne informacie o rodinnych prislusnikoch a sukromnych financiach kandidata.",
+      "e) Zaluby a zaujmy, pokial vhodne doplnaju profesionalny profil kandidata."
+    ],
+    a: "a), b), c), e)"
+  },
+
+  {
+    id: 101,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorý údaj podľa odporúčaní z prednášky nemusíme uvádzať v životopise?",
+    options: [
+      "a) Meno a priezvisko,",
+      "b) Kontaktný e-mail,",
+      "c) Dátum narodenia,",
+      "d) Vzdelanie"
+    ],
+    a: "Správna odpoveď: c) Dátum narodenia"
+  },
+
+  {
+    id: 102,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktoré z uvedených informácií v životopise zvyšujú šancu úspechu pri hľadaní práce?",
+    options: [
+      "a) dobrovoľníctvo",
+      "b) vzdelanie",
+      "c) projektové skúsenosti s metrikami",
+      "d) záľuby",
+      "e) osobné údaje"
+    ],
+    a: "a), c), d)"
+  },
+
+  {
+    id: 103,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Podľa prednášky, akú trhovú hodnotu majú ľudia, ktorí sú úspešní na trhu práce?",
+    options: [
+      "A) Ľudia, ktorí vedia dobre pracovať s grafickými nástrojmi ako Canva",
+      "B) Ľudia, ktorí vedia komunikovať, počúvať, budovať mosty, prepájať sa a experimentovať",
+      "C) Ľudia, ktorí sa zameriavajú výhradne na dátum narodenia a osobné údaje",
+      "D) Ľudia, ktorí pracujú iba samostatne bez networkingu a komunit"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 104,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorá platforma sa najčastejšie používa na budovanie profesijného osobného brandu?",
+    options: [
+      "a) LinkedIn",
+      "b) TikTok",
+      "c) WhatsApp",
+      "d) Tinder"
+    ],
+    a: "A"
+  },
+
+  {
+    id: 105,
+    date: "2026-11-03",
+    lecture: "(C) Osobný brand",
+    q: "Ktorá zo schopností patrí podľa trendov medzi tie, vďaka ktorým majú ľudia trhovú hodnotu (podnikavosť)?",
+    options: [
+      "a) Vyhýbať sa riziku a držať sa overených postupov",
+      "b) Experimentovať",
+      "c) Pracovať výhradne samostatne bez kontaktu s inými",
+      "d) Špecializovať sa len na jednu technickú oblasť"
+    ],
+    a: "Správna odpoveď: b)"
+  },
+
+  {
+    id: 106,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aký je hlavný rozdiel medzi kreditnou a debetnou kartou?",
+    options: [
+      "a) Kreditná karta používa peniaze z vlastného účtu, debetná peniaze banky.",
+      "b) Debetná karta používa peniaze z vlastného účtu, kreditná umožňuje čerpať úver od banky.",
+      "c) Obe karty fungujú rovnako, rozdiel je iba v poplatkoch."
+    ],
+    a: "b"
+  },
+
+  {
+    id: 107,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aky je hlavny rozdiel medzi dlhodobym investovanim a day tradingom?",
+    options: [
+      "a) Dlhodobe investovanie sa zameriava na postupne budovanie majetku, zatial co day trading vyuziva kratkodobe cenove pohyby.",
+      "b) Day trading zarucuje vyssie vynosy a nizsie riziko ako dlhodobe investovanie.",
+      "c) Dlhodobe investovanie vyzaduje kazdodenne nakupovanie a predavanie aktiv, zatial co day trading znamena drzanie aktiv niekolko rokov.",
+      "d) Pri dlhodobom investovani neexistuje riziko straty, zatial co pri day tradingu je strata vzdy nevyhnutna."
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 108,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "V oblasti pasívneho investičného portfólia bol spomenutý pojem páka (leverage). Ktoré tvrdenia o páke sú správne?",
+    options: [
+      "A) Páka znamená investovanie aj s požičanými prostriedkami.",
+      "B) Páka úplne odstraňuje riziko straty.",
+      "C) Páka zvyšuje potenciálny zisk, ale aj potenciálnu stratu.",
+      "D) Páka je druh poplatku za riadenie fondu."
+    ],
+    a: "A, C"
+  },
+
+  {
+    id: 109,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo z nasledujúceho je potrebné urobiť pred tým, ako začnete investovať?",
+    options: [
+      "A) Vziať si novú spotrebnú pôžičku na investície B) Splatiť dlhy, pôžičky a kreditné karty C) Vyčerpať celú finančnú rezervu"
+    ],
+    a: "B) Splatiť dlhy, pôžičky a kreditné karty"
+  },
+
+  {
+    id: 110,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ktoré kroky je vhodné vykonať pred začatím investovania? Vyberte všetky správne odpovede.",
+    options: [
+      "a) Splatiť dlhy a pôžičky.",
+      "b) Splatiť kreditné karty.",
+      "c) Vytvoriť si finančnú rezervu (emergency fund).",
+      "d) Bezpodmienečne splatiť celú hypotéku."
+    ],
+    a: "a), b), c)"
+  },
+
+  {
+    id: 111,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Investor má portfólio s cieľovým rozložením 70 % akcie, 20 % dlhopisy a 10 % iné aktíva. Po silnom raste akciového trhu tvoria akcie už 80 % hodnoty portfólia. Ktorý postup zodpovedá princípu rebalancingu?",
+    options: [
+      "A) Predať časť akcií a nakúpiť dlhopisy a iné aktíva, aby sa obnovili pôvodné cieľové váhy",
+      "B) Predať všetky dlhopisy a investovať do akcií, pretože akcie momentálne najviac rastú",
+      "C) Zmeniť cieľové rozloženie na 80/10/10, aby zodpovedalo aktuálnemu stavu",
+      "D) Predať celé portfólio a počkať v hotovosti na pokles trhu"
+    ],
+    a: "a)"
+  },
+
+  {
+    id: 112,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Vložíš 1 000 € na účet s ročným úrokom 10 %. Úrok sa pripisuje raz ročne a ďalej sa úročí zloženým úrokom. Koľko budeš mať na účte po 2 rokoch?",
+    options: [
+      "A) 1 100 €",
+      "B) 1 200 €",
+      "C) 1 210 €"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 113,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo znamená stratégia DCA (Dollar Cost Averaging)?",
+    options: [
+      "a) Investovanie celej sumy naraz",
+      "b) Pravidelné investovanie rovnakej sumy bez ohľadu na aktuálnu cenu aktíva",
+      "c) Predaj investície pri každom poklese trhu",
+      "d) Investovanie iba v období rastu cien"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 114,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aké základné druhy investovania poznáme?",
+    options: [
+      "A) Aktívne a pasívne investovanie",
+      "B) Krátkodobé a bezplatné investovanie",
+      "C) Bankové a hotovostné investovanie"
+    ],
+    a: "A"
+  },
+
+  {
+    id: 115,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo je to ukazovateľ TER (Total Expense Ratio) v kontexte investovania do fondov (napr. ETF) a prečo je dôležitý pre investora?",
+    options: [
+      "A) Je to celková ročná prirážka, ktorú investor platí navyše pri každom nákupe akcie v podobe fixného poplatku brokerovi.",
+      "B) Je to celková ročná nákladovosť fondu (vyjadrená v percentách z objemu investície), ktorá zahŕňa správcovské a prevádzkové poplatky strhávané priamo z majetku fondu a priamo ovplyvňuje čistý výnos investora.",
+      "C) Je to garantovaný minimálny ročný výnos, ktorý fond investorovi vyplatí na konci každého kalendárneho roka.",
+      "D) Je to daň z dividend, ktorú automaticky odvádza správca fondu daňovému úradu v domovskej krajine emitenta."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 116,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aké riziko diverzifikácia znižuje najviac?",
+    options: [
+      "A) Riziko, že klesne celý trh (napr. recesia alebo kríza)",
+      "B) Riziko, že sa niečo stane jednej konkrétnej firme (napr. škandál alebo bankrot)",
+      "C) Riziko, že inflácia zníži hodnotu peňazí",
+      "D) Riziko, že investor predá aktíva príliš skoro"
+    ],
+    a: "B"
+  },
+
+  {
+    id: 117,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Pred akým rizikom investora primárne chráni stratégia Dollar Cost Averaging (DCA)?",
+    options: [
+      "A) Pred stratou všetkých peňazí.",
+      "B) Pred investovaním všetkých peňazí naraz v nevhodnom čase.",
+      "C) Pred infláciou.",
+      "D) Pred poklesom cien akcií."
+    ],
+    a: "B)"
+  },
+
+  {
+    id: 118,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo je rebalancing?",
+    options: [
+      "a) Investovanie s požičanými peniazmi",
+      "b) Výber medzi ETF „USA“ a ETF „svet“",
+      "c) Vrátenie portfólia k cieľovému pomeru aktív (napr. 70/20/10) nákupom alebo predajom",
+      "d) Reinvestovanie dividend"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 119,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo je zložené úročenie (Compound Interest)?",
+    options: [
+      "a) Úročenie iba pôvodne vloženej sumy",
+      "b) Zhodnocovanie pôvodného kapitálu aj už dosiahnutých výnosov",
+      "c) Pravidelné platenie poplatkov brokerovi",
+      "d) Garantovaný výnos z investície"
+    ],
+    a: "b)"
+  },
+
+  {
+    id: 120,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo znamená skratka ETF?",
+    options: [
+      "A) Electronic Trading Fund.",
+      "B) European Transfer Finance.",
+      "C) Exchange Traded Fund.",
+      "D) Extra Tax Fund."
+    ],
+    a: "C)"
+  },
+
+  {
+    id: 121,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Prostredníctvom koho je možné pasívne investovať?",
+    options: [
+      "a) Broker",
+      "b) Finančný sprostredkovateľ",
+      "c) Robo-advisor",
+      "d) Banka",
+      "e) Realitná kancelária"
+    ],
+    a: "a) b) c) d)"
+  },
+
+  {
+    id: 122,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ktorý z nasledujúcich prístupov najviac prispieva k zníženiu trhového rizika?",
+    options: [
+      "a) Dlhodobé investovanie",
+      "b) Krátkodobé investovanie",
+      "c) Pasívne investovanie",
+      "d) Aktívne investovanie"
+    ],
+    a: "a"
+  },
+
+  {
+    id: 123,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ostali vám na konci mesiaca peniaze. Ktorý z nasledujúcich úkonov je najlepšie spraviť ako prvé:",
+    options: [
+      "a) splatiť kreditné karty",
+      "b) splatiť hypotéku",
+      "c) začať investovať",
+      "d) vytvoriť finančnú rezervu",
+      "e) splatiť pôžičku"
+    ],
+    a: "a) ale dalo by sa uznať aj e) nie však z finančných ale zo sociálnych dôvodov (dlžím niekomu kto potrebuje...)"
+  },
+
+  {
+    id: 124,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ktoré tvrdenia o akumulačných a distribučných ETF sú správne?",
+    options: [
+      "a) Akumulačné ETF spravidla reinvestujú prijaté dividendy v rámci fondu.",
+      "b) Distribučné ETF vyplácajú investorom výnosy podľa distribučnej politiky fondu.",
+      "c) Akumulačné ETF zaručujú vyšší výnos ako distribučné ETF.",
+      "d) Distribučné ETF nikdy nepodliehajú zdaneniu.",
+      "e) Oba typy ETF môžu sledovať rovnaký akciový index."
+    ],
+    a: "a,b,e"
+  },
+
+  {
+    id: 125,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aký je bežný príklad diverzifikovaného pasívneho investičného portfólia z hľadiska rozloženia aktív?",
+    options: [
+      "a) 50 % akcie a 50 % dlhopisy",
+      "b) 100 % alokácia iba do akciového indexu S&P 500",
+      "c) 70 % akcie, 20 % dlhopisy a 10 % iné aktíva",
+      "d) 80 % hotovosť a 20 % kryptomeny"
+    ],
+    a: "c"
+  },
+
+  {
+    id: 126,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Pri akej forme investovania prichádza o peniaze podľa štatistík približne 70 až 80 % bežných investorov ?",
+    options: [
+      "a) Nákup nízkonákladových ETF fondov",
+      "b) Obchodovanie s CFD kontraktmi",
+      "c) Investovanie do štátnych dlhopisov"
+    ],
+    a: "b) Obchodovanie s CFD kontraktmi"
+  },
+
+  {
+    id: 127,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Kto je broker?",
+    options: [
+      "A) Online platforma/firma, cez ktorú si sám nakupuješ a predávaš akcie a ETF na burze",
+      "B) Osoba, ktorá za teba rozhoduje o všetkých investíciách zadarmo",
+      "C) Štátna inštitúcia, ktorá vyberá dane",
+      "D) Automatický algoritmus, ktorý ti zostaví portfólio"
+    ],
+    a: "Správna odpoveď: A"
+  },
+
+  {
+    id: 128,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Vyberte, ktoré tvrdenia o zloženom úročení sú pravdivé:",
+    options: [
+      "a) Úrok sa pripisuje k istine a v ďalších obdobiach sa úročí aj on",
+      "b) Na začiatku je rozdiel oproti jednoduchému úročeniu takmer nepozorovateľný",
+      "c) S dĺžkou investičného horizontu rast zrýchľuje",
+      "d) Úrok sa počíta vždy len z pôvodne vloženej sumy"
+    ],
+    a: "a),b),c)"
+  },
+
+  {
+    id: 129,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Vyberte, ktoré tvrdenia o investovaní a day tradingu sú pravdivé:",
+    options: [
+      "a) investovanie je dlhodobé, day trading znamená nákup a predaj v rámci jedného dňa",
+      "b) pasívne investovanie znamená časté obchodovanie podľa denných výkyvov cien",
+      "c) day trading je rizikovejší a časovo náročnejší ako investovanie",
+      "d) pasívne investovanie často využíva indexové fondy (ETF)"
+    ],
+    a: "a, c, d"
+  },
+
+  {
+    id: 130,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aký je hlavný dôvod, prečo by sa mali kreditné karty splatiť ako prvé pred začatím investovania?",
+    options: [
+      "a) Banky ich môžu kedykoľvek zablokovať,",
+      "b) Sú spojené s najvyšším úrokom, často nad 20 %,",
+      "c) Znižujú kreditné skóre,",
+      "d) Ich vedenie je zadarmo."
+    ],
+    a: "b"
+  },
+
+  {
+    id: 131,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Kedy je vhodné začať dlhodobo investovať?",
+    options: [
+      "A) Keď budeš vložené peniaze potrebovať už o pár mesiacov.",
+      "B) Keď ceny akcií rastú, bez ohľadu na tvoju finančnú situáciu.",
+      "C) Keď máš finančnú rezervu a peniaze, ktoré môžeš nechať investované niekoľko rokov.",
+      "D) Keď si na investovanie môžeš požičať za vysoký úrok."
+    ],
+    a: "C"
+  },
+
+  {
+    id: 132,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aký je hlavný rozdiel medzi distribučným a akumulačným akciovým ETF?",
+    options: [
+      "a) Distribučné ETF obsahuje akcie, akumulačné iba dlhopisy.",
+      "b) Distribučné ETF zaručuje zisk, akumulačné môže aj klesnúť.",
+      "c) Distribučné ETF vypláca dividendy investorovi, akumulačné ich reinvestuje vo fonde.",
+      "d) Distribučné ETF sa nakupuje jednorazovo, akumulačné iba pravidelne."
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 133,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo sa rozumie pod pojmom robo-investing?",
+    options: [
+      "A) Investovanie prostredníctvom automatizovaných systémov, ktoré využívajú algoritmy na tvorbu a správu investičného portfólia.",
+      "B) Investovanie do spoločností, ktoré sa zaoberajú vývojom robotiky a umelej inteligencie.",
+      "C) Využívanie umelej inteligencie na analýzu finančných trhov, pričom všetky investičné rozhodnutia vykonáva samotný investor.",
+      "D) Automatické obchodovanie s akciami na základe krátkodobých cenových pohybov s cieľom dosiahnuť rýchly zisk."
+    ],
+    a: "Správna odpoveď: A"
+  },
+
+  {
+    id: 134,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Za akých trhových podmienok môže jednorazové investovanie dostupnej sumy dosiahnuť vyšší výnos ako postupné investovanie prostredníctvom DCA?",
+    options: [
+      "A) Keď trh po počiatočnom nákupe dlhodobo rastie.",
+      "B) Keď trh nepretržite klesá počas celého investičného obdobia.",
+      "C) Keď investor investuje do viacerých sektorov súčasne.",
+      "D) Keď sa dividendy automaticky reinvestujú."
+    ],
+    a: "A."
+  },
+
+  {
+    id: 135,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "kedy začať investovať: Ktorý z nasledujúcich dlhov podľa prednášky NEMUSÍTE splatiť skôr, než začnete investovať?",
+    options: [
+      "a) Dlh na kreditnej karte",
+      "b) Spotrebiteľská pôžička",
+      "c) Hypotéka",
+      "d) Prečerpaný kontokorent na účte"
+    ],
+    a: "c"
+  },
+
+  {
+    id: 136,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ktoré tvrdenia o núdzovej rezerve (emergency fund) sú správne?",
+    options: [
+      "a) Slúži na pokrytie neočakávaných výdavkov, napr. pri strate práce",
+      "b) Mala by byť ľahko dostupná",
+      "c) Je určená na kúpu vysoko rizikových akcií",
+      "d) Poskytuje finančnú istotu pred začatím investovania"
+    ],
+    a: "a), b), d)"
+  },
+
+  {
+    id: 137,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo predstavuje pasívne investovanie?",
+    options: [
+      "a) Dlhodobé investovanie s minimálnou potrebou aktívneho obchodovania.",
+      "b) Každodenný nákup a predaj finančných aktív s cieľom dosiahnuť rýchly zisk.",
+      "c) Investovanie založené na dlhodobom držaní aktív.",
+      "d) Pravidelné sledovanie krátkodobých cenových výkyvov s častým obchodovaním."
+    ],
+    a: "a), c)"
+  },
+
+  {
+    id: 138,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Ktoré z nasledujúcich aktív je najmenej likvidné (najťažšie sa rýchlo premení na hotovosť bez straty hodnoty)?",
+    options: [
+      "a) Peniaze na bežnom účte",
+      "b) Akcie veľkej firmy obchodované na burze",
+      "c) Byt / nehnuteľnosť",
+      "d) Podielový fond (ETF)"
+    ],
+    a: "c)"
+  },
+
+  {
+    id: 139,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Čo znamená finančná páka (Leverage) pri investovaní?",
+    options: [
+      "A) Rozdelenie investície medzi viacero aktív.",
+      "B) Použitie požičaného kapitálu na zväčšenie investičnej pozície.",
+      "C) Pravidelné investovanie rovnakej sumy.",
+      "D) Automatické reinvestovanie dividend."
+    ],
+    a: "B"
+  },
+
+  {
+    id: 140,
+    date: "2026-11-10",
+    lecture: "(D) Investovanie",
+    q: "Aké sú hlavné ciele diverzifikácie?",
+    options: [
+      "a) Znížiť riziko veľkej straty spôsobenej jednou investíciou",
+      "b) Rozložiť riziko medzi viaceré investície",
+      "c) Úplne odstrániť všetky investičné riziká",
+      "d) Znížiť závislosť portfólia od výkonnosti jedného aktíva"
+    ],
+    a: "a), b), d)"
+  }
+
+];
+
+
+    // =====================================================
+    // 2. NASTAVENIA A PREMENNÉ
+    // =====================================================
+
+    const STORAGE_KEY = "anki_lecture_progress_v1";
+
+    let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"mastered":[],"ratings":{}}');
+
+    let currentDeckCards = [];
+    let queue = [];
+    let currentCard = null;
+    let completed = 0;
+    let answerShown = false;
+    let studyMode = "learning";
+    let selectedAnswers = [];
+    let testAnswered = false;
+
+
+    // =====================================================
+    // 3. HTML ELEMENTY
+    // =====================================================
+
+    const homeView = document.getElementById("homeView");
+    const studyView = document.getElementById("studyView");
+    const decksGrid = document.getElementById("decksGrid");
+
+    const cardContainer = document.getElementById("cardContainer");
+    const finishedBox = document.getElementById("finishedBox");
+
+    const questionText = document.getElementById("questionText");
+    const optionsBox = document.getElementById("optionsBox");
+    const answerSection = document.getElementById("answerSection");
+    const answerText = document.getElementById("answerText");
+    const noteText = document.getElementById("noteText");
+
+    const cardLecture = document.getElementById("cardLecture");
+    const cardDate = document.getElementById("cardDate");
+
+    const showAnswerBtn = document.getElementById("showAnswerBtn");
+    const nextLearningBtn = document.getElementById("nextLearningBtn");
+    const ratingButtons = document.getElementById("ratingButtons");
+    const testArea = document.getElementById("testArea");
+    const testOptions = document.getElementById("testOptions");
+    const checkAnswerBtn = document.getElementById("checkAnswerBtn");
+    const nextQuestionBtn = document.getElementById("nextQuestionBtn");
+    const testFeedback = document.getElementById("testFeedback");
+
+    const queueBadge = document.getElementById("queueBadge");
+    const progressBar = document.getElementById("progressBar");
+    const totalBadge = document.getElementById("totalBadge");
+
+
+    // =====================================================
+    // 4. UKLADANIE PROGRESU
+    // =====================================================
+
+    function saveProgress() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
+    }
+
+
+    // =====================================================
+    // 5. POMOCNÉ FUNKCIE
+    // =====================================================
+
+    function escapeHTML(text) {
+      return String(text).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      })[char]);
+    }
+
+    function shuffleArray(array) {
+      const result = [...array];
+
+      for (let i = result.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [result[i], result[j]] = [result[j], result[i]];
+      }
+
+      return result;
+    }
+
+    function formatDate(date) {
+      const parts = date.split("-");
+      return `${parts[2]}.${parts[1]}.${parts[0]}`;
+    }
+
+
+    // =====================================================
+    // 6. VÝBER BALÍČKOV PODĽA DÁTUMU
+    // =====================================================
+
+    function renderDecks() {
+      decksGrid.innerHTML = "";
+
+      const dates = [...new Set(CARDS_DATA.map(card => card.date))];
+
+      dates.sort((a, b) => b.localeCompare(a));
+
+      totalBadge.textContent = `${CARDS_DATA.length} kartičiek`;
+
+      dates.forEach(date => {
+        const cards = CARDS_DATA.filter(card => card.date === date);
+
+        const masteredCount = cards.filter(card =>
+          progress.mastered.includes(card.id)
+        ).length;
+
+        const lectures = [...new Set(cards.map(card => card.lecture))];
+
+        const deck = document.createElement("div");
+        deck.className = "deck-card";
+
+        deck.innerHTML = `
+          <div>
+            <div class="deck-date">${escapeHTML(formatDate(date))}</div>
+            <div class="deck-topics">
+              ${lectures.map(escapeHTML).join("<br>")}
+            </div>
+          </div>
+
+          <div class="deck-footer">
+            <span>${cards.length} kartičiek</span>
+            <span class="progress-pill">
+              ${masteredCount}/${cards.length} zvládnutých
+            </span>
+          </div>
+        `;
+
+        deck.addEventListener("click", () => startDeck(date));
+
+        decksGrid.appendChild(deck);
+      });
+
+      if (CARDS_DATA.length === 0) {
+        decksGrid.innerHTML = "<p>Zatiaľ nemáš pridané žiadne kartičky.</p>";
+      }
+    }
+
+
+    // =====================================================
+    // 7. SPUSTENIE BALÍČKA
+    // =====================================================
+
+    function startDeck(date) {
+      currentDeckCards = CARDS_DATA.filter(card => card.date === date);
+
+      queue = shuffleArray(currentDeckCards);
+
+      completed = 0;
+      currentCard = null;
+
+      homeView.classList.add("hidden");
+      studyView.classList.remove("hidden");
+
+      cardContainer.classList.remove("hidden");
+      finishedBox.classList.add("hidden");
+
+      renderCard();
+    }
+
+
+    // =====================================================
+    // 8. ZOBRAZENIE KARTIČKY
+    // =====================================================
+
+    function getCorrectIndices(card) {
+      const options = Array.isArray(card.options) ? card.options : [];
+      const answer = String(card.a || "").trim();
+      const labels = [...answer.matchAll(/(?:^|[\s,;(/])([a-e])(?=\s*[).:]|\s*[,;/]|$)/gi)].map(m => m[1].toLowerCase());
+      const found = [];
+      options.forEach((option,index) => {
+        const m = String(option).trim().match(/^([a-e])\s*[\).:\-]/i);
+        if (m && labels.includes(m[1].toLowerCase())) found.push(index);
+      });
+      if (found.length) return [...new Set(found)];
+
+      const norm = value => String(value).replace(/^správna odpoveď\s*:\s*/i,"").replace(/^[a-e]\s*[\).:\-]\s*/i,"").replace(/[().,:;]+$/g,"").trim().toLowerCase();
+      options.forEach((option,index) => {
+        const a = norm(answer), o = norm(option);
+        if (a && (a === o || a.includes(o) || o.includes(a))) found.push(index);
+      });
+      return [...new Set(found)];
+    }
+
+    function getCorrectAnswerText(card) {
+      const options = Array.isArray(card.options) ? card.options : [];
+      const indices = getCorrectIndices(card);
+      return indices.length ? indices.map(i => options[i]).join("\n") :
+        String(card.a || "Správna odpoveď nie je jednoznačne označená.");
+    }
+
+    function renderCard() {
+      if (queue.length === 0) { showFinished(); return; }
+      currentCard = queue[0];
+      answerShown = false;
+      selectedAnswers = [];
+      testAnswered = false;
+      cardContainer.classList.remove("hidden");
+      finishedBox.classList.add("hidden");
+      cardLecture.textContent = currentCard.lecture;
+      cardDate.textContent = formatDate(currentCard.date);
+      questionText.textContent = currentCard.q;
+      answerText.textContent = getCorrectAnswerText(currentCard);
+      noteText.textContent = currentCard.note || "";
+      answerSection.classList.toggle("hidden", studyMode !== "learning");
+      ratingButtons.classList.add("hidden");
+      testArea.classList.add("hidden");
+      testFeedback.classList.add("hidden");
+      testFeedback.className = "hidden";
+      nextQuestionBtn.classList.add("hidden");
+      checkAnswerBtn.classList.remove("hidden");
+
+      if (studyMode === "learning") {
+    optionsBox.classList.add("hidden");
+    showAnswerBtn.classList.add("hidden");
+    nextLearningBtn.classList.remove("hidden");
+} else {
+        showAnswerBtn.classList.add("hidden");
+        optionsBox.classList.add("hidden");
+        testArea.classList.remove("hidden");
+        renderTestOptions();
+      }
+      updateProgress();
+    }
+
+    function renderTestOptions() {
+      const options = Array.isArray(currentCard.options) ? currentCard.options : [String(currentCard.options || "")];
+      testOptions.innerHTML = "";
+      options.forEach((option,index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "answer-option";
+        button.textContent = option;
+        button.addEventListener("click", () => {
+          if (testAnswered) return;
+          const correctCount = getCorrectIndices(currentCard).length;
+          if (correctCount <= 1) selectedAnswers = [index];
+          else if (selectedAnswers.includes(index)) selectedAnswers = selectedAnswers.filter(i => i !== index);
+          else selectedAnswers.push(index);
+          [...testOptions.children].forEach((el,i) => el.classList.toggle("selected",selectedAnswers.includes(i)));
+        });
+        testOptions.appendChild(button);
+      });
+    }
+
+    function showAnswer() {
+      if (!currentCard || answerShown || studyMode !== "learning") return;
+      answerShown = true;
+      answerSection.classList.remove("hidden");
+      ratingButtons.classList.remove("hidden");
+      showAnswerBtn.classList.add("hidden");
+    }
+    nextLearningBtn.addEventListener("click", () => {
+    if (studyMode !== "learning" || !currentCard) return;
+
+    queue.shift();
+    completed++;
+    renderCard();
+});
+    showAnswerBtn.addEventListener("click", showAnswer);
+
+    checkAnswerBtn.addEventListener("click", () => {
+      if (!currentCard || testAnswered || !selectedAnswers.length) return;
+      testAnswered = true;
+      answerShown = true;
+      const correct = getCorrectIndices(currentCard);
+      const selected = [...selectedAnswers].sort((a,b)=>a-b);
+      const expected = [...correct].sort((a,b)=>a-b);
+      const isCorrect = expected.length > 0 && selected.length === expected.length && selected.every((v,i)=>v===expected[i]);
+      [...testOptions.children].forEach((button,index) => {
+        if (correct.includes(index)) button.classList.add("correct");
+        else if (selectedAnswers.includes(index)) button.classList.add("incorrect");
+      });
+      testFeedback.className = "test-feedback " + (isCorrect ? "correct" : "incorrect");
+      testFeedback.textContent = isCorrect ? "Správne! Výborne." : "Nesprávne. Správna odpoveď: " + getCorrectAnswerText(currentCard);
+      testFeedback.classList.remove("hidden");
+      checkAnswerBtn.classList.add("hidden");
+      nextQuestionBtn.classList.remove("hidden");
+      if (isCorrect) {
+        if (!progress.mastered.includes(currentCard.id)) progress.mastered.push(currentCard.id);
+      } else {
+        progress.mastered = progress.mastered.filter(id => id !== currentCard.id);
+      }
+      progress.ratings[currentCard.id] = isCorrect ? "good" : "again";
+      completed++;
+      saveProgress();
+      updateProgress();
+    });
+
+    nextQuestionBtn.addEventListener("click", () => {
+      if (!testAnswered) return;
+      queue.shift();
+      renderCard();
+    });
+
+
+    // 10. HODNOTENIE KARTIČIEK
+    // =====================================================
+
+    function rateCard(rating) {
+      if (!currentCard || !answerShown || studyMode !== "learning") return;
+
+      const card = currentCard;
+
+      // Odstránenie aktuálnej kartičky z čela fronty
+      queue.shift();
+
+      // Uloženie posledného hodnotenia
+      progress.ratings[card.id] = rating;
+
+      if (rating === "again") {
+
+        // Kartička sa vráti na koniec fronty
+        queue.push(card);
+
+        progress.mastered = progress.mastered.filter(
+          id => id !== card.id
+        );
+
+      } else if (rating === "hard") {
+
+        // Kartička sa zopakuje o dve ďalšie kartičky
+        const position = Math.min(2, queue.length);
+
+        queue.splice(position, 0, card);
+
+        progress.mastered = progress.mastered.filter(
+          id => id !== card.id
+        );
+
+      } else {
+
+        // Dobré alebo Ľahké = zvládnutá kartička
+        if (!progress.mastered.includes(card.id)) {
+          progress.mastered.push(card.id);
+        }
+
+        completed++;
+      }
+
+      saveProgress();
+
+      renderCard();
+    }
+
+    document.querySelectorAll("[data-rate]").forEach(button => {
+      button.addEventListener("click", () => {
+        rateCard(button.dataset.rate);
+      });
+    });
+
+
+    // =====================================================
+    // 11. UKAZOVATEĽ PROGRESU
+    // =====================================================
+
+    function updateProgress() {
+      const total = currentDeckCards.length;
+
+      const percentage = total > 0
+        ? (completed / total) * 100
+        : 0;
+
+      progressBar.style.width = percentage + "%";
+
+      queueBadge.textContent = `Zostáva: ${queue.length}`;
+    }
+
+
+    // =====================================================
+    // 12. DOKONČENIE BALÍČKA
+    // =====================================================
+
+    function showFinished() {
+      cardContainer.classList.add("hidden");
+      finishedBox.classList.remove("hidden");
+
+      progressBar.style.width = "100%";
+      queueBadge.textContent = "Zostáva: 0";
+
+      renderDecks();
+    }
+
+
+    // =====================================================
+    // 13. OPAKOVANIE BALÍČKA
+    // =====================================================
+
+    document.getElementById("restartDeckBtn").addEventListener("click", () => {
+      queue = shuffleArray(currentDeckCards);
+
+      completed = 0;
+
+      renderCard();
+    });
+
+
+    // =====================================================
+    // 14. ZAMIEŠANIE KARTIČIEK
+    // =====================================================
+
+    document.getElementById("shuffleBtn").addEventListener("click", () => {
+      if (queue.length > 1) {
+        queue = shuffleArray(queue);
+        renderCard();
+      }
+    });
+
+
+    // =====================================================
+    // 15. NÁVRAT NA VÝBER DÁTUMU
+    // =====================================================
+
+    document.getElementById("backBtn").addEventListener("click", () => {
+      studyView.classList.add("hidden");
+      homeView.classList.remove("hidden");
+
+      currentCard = null;
+
+      renderDecks();
+    });
+
+
+    // =====================================================
+    // 16. RESETOVANIE PROGRESU
+    // =====================================================
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      const confirmed = confirm(
+        "Naozaj chceš vynulovať všetok uložený progres?"
+      );
+
+      if (!confirmed) return;
+
+      progress = {
+        mastered: [],
+        ratings: {}
+      };
+
+      saveProgress();
+
+      completed = 0;
+
+      if (!studyView.classList.contains("hidden") && currentDeckCards.length) {
+        queue = shuffleArray(currentDeckCards);
+
+        renderCard();
+      }
+
+      renderDecks();
+    });
+
+
+    // =====================================================
+    // 17. KLÁVESOVÉ SKRATKY
+    // =====================================================
+
+    document.addEventListener("keydown", event => {
+      if (studyView.classList.contains("hidden")) return;
+
+      if (
+        event.target.tagName === "INPUT" ||
+        event.target.tagName === "TEXTAREA"
+      ) return;
+
+      if (event.code === "Space") {
+        event.preventDefault();
+
+        if (studyMode === "learning" && !answerShown) {
+          showAnswer();
+        }
+
+        return;
+      }
+
+      if (studyMode !== "learning" || !answerShown) return;
+
+      const shortcuts = {
+        "1": "again",
+        "2": "hard",
+        "3": "good",
+        "4": "easy"
+      };
+
+      if (shortcuts[event.key]) {
+        rateCard(shortcuts[event.key]);
+      }
+    });
+
+
+    // =====================================================
+    // 18. INICIALIZÁCIA APLIKÁCIE
+    // =====================================================
+
+
+    const learningModeBtn = document.getElementById("learningModeBtn");
+    const testModeBtn = document.getElementById("testModeBtn");
+    const modeStatus = document.getElementById("modeStatus");
+    function setStudyMode(mode) {
+      studyMode = mode;
+      learningModeBtn.classList.toggle("selected",mode==="learning");
+      testModeBtn.classList.toggle("selected",mode==="test");
+      modeStatus.textContent = mode==="learning" ? "Aktívny režim: Učenie" : "Aktívny režim: Test";
+    }
+    learningModeBtn.addEventListener("click",()=>setStudyMode("learning"));
+    testModeBtn.addEventListener("click",()=>setStudyMode("test"));
+
+    renderDecks();
+
+  </script>
+</body>
+</html>
