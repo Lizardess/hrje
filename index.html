@@ -2361,6 +2361,911 @@
     a: "a), b), d)"
   }
 
+  
+  {
+    id: 141,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktoré zásady treba dodržať pri výbere PIN-u ku karte?",
+    options: [
+      "a) Nemá byť tvorený štyrmi číslami v rade za sebou.",
+      "b) Nemá byť súčasťou čísla karty.",
+      "c) Nesmie v ňom byť žiadna číslica dvakrát.",
+      "d) Nemá súvisieť s majiteľom, napr. s dňom a mesiacom jeho narodenia."
+    ],
+    a: "a), b), d)"
+  },
+  {
+    id: 142,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo v platobnej infraštruktúre pri autorizácii transakcie označuje režim Stand-in?",
+    options: [
+      "a) Situáciu, keď Issuer a Acquirer sú tá istá inštitúcia.",
+      "b) Záložný režim autorizácie, pri ktorom v prípade výpadku Issuera preberá overenie a schválenie transakcie kartová schéma.",
+      "c) Štandardný proces autorizácie medzi odlišnými bankami.",
+      "d) Dodatočný bezpečnostný krok pri online platbách."
+    ],
+    a: "b"
+  },
+  {
+    id: 143,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktoré tvrdenia o fungovaní kartových platieb sú správne?",
+    options: [
+      "a) Visa a Mastercard sú banky, ktoré priamo vydávajú všetky platobné karty.",
+      "b) Acquirer zabezpečuje prijímanie kartových platieb pre obchodníka.",
+      "c) Issuer je inštitúcia, ktorá vydáva platobnú kartu klientovi.",
+      "d) Autorizácia a settlement predstavujú rovnakú operáciu.",
+      "e) Kartová schéma zabezpečuje pravidlá a infraštruktúru pre spracovanie kartových transakcií."
+    ],
+    a: "b), c), e)"
+  },
+  {
+    id: 144,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo znamená skratka PIN pri platobnej karte?",
+    options: [
+      "A) Personal Identification Number",
+      "B) Payment Internet Network",
+      "C) Private Information Name"
+    ],
+    a: "A"
+  },
+  {
+    id: 145,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Zákazník zadá PIN na POS termináli, ale terminál nemá internetové pripojenie. Ktorý spôsob overenia môže za určitých podmienok umožniť kontrolu PIN-u?",
+    options: [
+      "A) Offline PIN",
+      "B) 3D Secure",
+      "C) CNP",
+      "D) Chargeback"
+    ],
+    a: "A"
+  },
+  {
+    id: 146,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Aká technológia stojí za fungovaním riešenia Samsung Pay (pôvodne Loop Pay) pri emulácii magnetického prúžku?",
+    options: [
+      "A) EMV tokenizácia",
+      "B) Magnetic Secure Transmission (MST)",
+      "C) Logomotion LGM Card"
+    ],
+    a: "B"
+  },
+  {
+    id: 147,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktoré z nasledujúcich sú bezpečnostné slabiny bankomatov (ATM)?",
+    options: [
+      "a) Bankomaty nemajú žiadne fyzicky prístupné porty.",
+      "b) Niektoré bankomaty stále bežia na Windows XP.",
+      "c) Nezmenené default (prednastavené) kódy.",
+      "d) Prístupné porty."
+    ],
+    a: "b), c), d)"
+  },
+  {
+    id: 148,
+    date: "",
+    lecture: "(E) Payments",
+    q: "V oblasti autorizácie kartových platieb sa rozlišujú transakcie on-us a not-on-us. Čo platí pre transakciu typu on-us?",
+    options: [
+      "A) Issuer je zároveň Acquirer.",
+      "B) Acquirer nie je Issuer, preto sa musí ísť cez schému.",
+      "C) Platbu autorizuje obchodník bez banky.",
+      "D) Platba prebieha výhradne cez internet."
+    ],
+    a: "A"
+  },
+  {
+    id: 149,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo sa pri CNP (Card Not Present) transakcii overuje namiesto PIN-u?",
+    options: [
+      "A) Odtlačok prsta držiteľa.",
+      "B) Podpis na účtenke.",
+      "C) Primary Account Number, dátum expirácie a CVV/CVC.",
+      "D) Dáta z čipu karty."
+    ],
+    a: "C"
+  },
+  {
+    id: 150,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Aký bezpečnostný mechanizmus sa využíva pri webových platbách na dodatočné overenie držiteľa karty?",
+    options: [
+      "A) DHCP",
+      "B) DNSSEC",
+      "C) FTP",
+      "D) 3D Secure",
+      "E) NAT"
+    ],
+    a: "D"
+  },
+  {
+    id: 151,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo je 3-D Secure pri platbách na internete?",
+    options: [
+      "a) Trojrozmerný hologram na karte.",
+      "b) Protokol na dodatočné overenie držiteľa karty pri online platbe.",
+      "c) Typ šifrovania PIN.",
+      "d) Spôsob tokenizácie."
+    ],
+    a: "b)"
+  },
+  {
+    id: 152,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Zákazník Banky A vyberie hotovosť z bankomatu Banky B a v tom momente má systém Banky A výpadok. Čo sa stane s autorizáciou?",
+    options: [
+      "a) Transakcia je automaticky zamietnutá, pretože sa nedá overiť zostatok.",
+      "b) Ide o transakciu not-on-us, takže prechádza cez kartovú schému, ktorá môže v zastúpení vydavateľa autorizovať (stand-in).",
+      "c) Ide o transakciu on-us, takže ju Banka B autorizuje sama bez schémy.",
+      "d) Autorizácia sa odloží, kým Banka A nebude opäť dostupná."
+    ],
+    a: "b"
+  },
+  {
+    id: 153,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Aký je rozdiel medzi 3D Secure overením a autorizáciou platby?",
+    options: [
+      "a) Žiadny, ide o rovnaký proces.",
+      "b) 3D Secure kontroluje iba zostatok na účte.",
+      "c) 3D Secure slúži na autentifikáciu držiteľa karty, autorizácia rozhoduje o schválení transakcie.",
+      "d) Autorizácia sa používa iba pri hotovostných platbách a 3D Secure pri online platbách."
+    ],
+    a: "c)"
+  },
+  {
+    id: 154,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Zákazník chce zaplatiť v starom obchode, ktorého terminál podporuje iba čítanie magnetického prúžku. Ktoré riešenia mu umožnia zaplatiť?",
+    options: [
+      "a) Samsung Pay s technológiou MST, ktorá napodobňuje signál magnetického prúžku.",
+      "b) Karta Coin, ktorá uchováva údaje viacerých kariet a odovzdáva ich cez magnetický prúžok.",
+      "c) Apple Pay, ktorý platí výhradne cez NFC.",
+      "d) Google Pay, ktorý platí cez NFC."
+    ],
+    a: "a), b)"
+  },
+  {
+    id: 155,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Aká je hlavná úloha technológie NFC pri platbe kartou alebo mobilom?",
+    options: [
+      "A) Overenie dostatku peňazí na účte.",
+      "B) Šifrovanie všetkých bankových údajov.",
+      "C) Bezkontaktná komunikácia na krátku vzdialenosť.",
+      "D) Ukladanie histórie vykonaných transakcií."
+    ],
+    a: "C"
+  },
+  {
+    id: 156,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktorým obchodníkom sa najviac oplatí prijímať platby kartou?",
+    options: [
+      "A) Malým aj veľkým rovnako, pretože pre obchodníka nie je žiadny rozdiel medzi platbou kartou a hotovosťou.",
+      "B) Najmä veľkým obchodníkom, pretože práca s veľkým množstvom fyzických peňazí, ich evidencia a bezpečný odvod sú zložité a nákladné.",
+      "C) Výhradne malým obchodníkom a stánkarom, pretože banky im poskytujú terminály aj všetky transakcie úplne zadarmo.",
+      "D) Žiadnym obchodníkom, pretože peniaze z platby kartou im banka pripíše až po uplynutí jedného roka."
+    ],
+    a: "B"
+  },
+  {
+    id: 157,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Na čo slúžia jednorazové čísla platobných kariet alebo jednorazové CVC kódy?",
+    options: [
+      "A) Na zvýšenie bezpečnosti platieb a obmedzenie rizika zneužitia údajov.",
+      "B) Na zrýchlenie výroby plastových kariet.",
+      "C) Na zrušenie autorizácie.",
+      "D) Na zvýšenie denného limitu účtu."
+    ],
+    a: "A"
+  },
+  {
+    id: 158,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo je skimming pri platobných kartách?",
+    options: [
+      "A) Šifrovanie údajov platobnej karty.",
+      "B) Kopírovanie údajov z platobnej karty pomocou podvodného zariadenia.",
+      "C) Blokovanie stratenej platobnej karty.",
+      "D) Bezkontaktná platba mobilom."
+    ],
+    a: "B"
+  },
+  {
+    id: 159,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo znamená pojem Card Not Present (CNP) pri platobných transakciách?",
+    options: [
+      "a) Platba, pri ktorej zákazník fyzicky priloží kartu k terminálu.",
+      "b) Platba, ktorá prebieha výhradne výberom hotovosti z bankomatu.",
+      "c) Platba, pri ktorej nie je karta fyzicky prítomná, napríklad pri nákupe cez internet zadaním údajov z karty.",
+      "d) Platba, pri ktorej zákazník nemusí mať dostatok peňazí na účte."
+    ],
+    a: "c)"
+  },
+  {
+    id: 160,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktorá banka zaviedla prvý bankomat?",
+    options: [
+      "A) Barclays Bank",
+      "B) Česká sporiteľňa",
+      "C) Western Union",
+      "D) Živnostenská banka"
+    ],
+    a: "A"
+  },
+  {
+    id: 161,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ako sa volá dodatočné overenie pri webových platbách?",
+    options: [
+      "a) 3D-Secure",
+      "b) SecureCheck",
+      "c) Online-secure"
+    ],
+    a: "a)"
+  },
+  {
+    id: 162,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo znamená skratka PSD2?",
+    options: [
+      "A) Payment Services Directive 2",
+      "B) Personal Security Data 2",
+      "C) Payment System Digitalization 2",
+      "D) Private Secure Deposit 2"
+    ],
+    a: "A"
+  },
+  {
+    id: 163,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Akú bezpečnostnú technológiu využívajú moderné mobilné platobné služby ako Apple Pay a Google Pay?",
+    options: [
+      "A) Magnetic Secure Transmission (MST)",
+      "B) EMV tokenizáciu",
+      "C) Zápis dát na viacnásobný magnetický prúžok.",
+      "D) Externé NFC karty na microSD rozhraní."
+    ],
+    a: "B"
+  },
+  {
+    id: 164,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktoré z nasledujúcich tvrdení o offline transakciách platobnou kartou sú pravdivé?",
+    options: [
+      "a) Každá offline transakcia musí byť pred dokončením overená vydavateľskou bankou (Issuerom).",
+      "b) Offline schválenie transakcie automaticky zaručuje, že banka ju neskôr úspešne finančne vyrovná.",
+      "c) Po zmene PIN-u v bankovom systéme môže nastať situácia, keď čip fyzickej karty stále obsahuje pôvodný offline PIN.",
+      "d) Offline transakcia môže byť schválená bez okamžitej kontroly disponibilného zostatku na účte, čo môže viesť k jeho prekročeniu po zaúčtovaní transakcie.",
+      "e) Offline transakcie nie je možné uskutočniť pomocou čipu karty."
+    ],
+    a: "c), d)"
+  },
+  {
+    id: 165,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ktoré údaje z karty obchodník podľa bezpečnostných pravidiel NESMIE po transakcii uložiť?",
+    options: [
+      "a) Meno držiteľa.",
+      "b) Posledné 4 číslice karty.",
+      "c) CVV/CVC kód.",
+      "d) Dátum transakcie."
+    ],
+    a: "c)"
+  },
+  {
+    id: 166,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Ako môže prebehnúť offline kartová transakcia, napríklad na palube lietadla počas letu?",
+    options: [
+      "a) EMV čip na karte a terminál si navzájom overia kryptografické kľúče a limity bez pripojenia k internetu a transakcia sa odošle na zúčtovanie až po obnovení spojenia.",
+      "b) Terminál odfotí prednú stranu karty a fotografiu pošle poštou do banky.",
+      "c) Offline transakcie nie sú z technického hľadiska vôbec možné."
+    ],
+    a: "a"
+  },
+  {
+    id: 167,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Smernica PSD2 zaviedla nové typy poskytovateľov platobných služieb. Vyberte všetky pravdivé tvrdenia.",
+    options: [
+      "a) AISP získava so súhlasom klienta informácie o jeho účtoch z bánk cez Open API.",
+      "b) PISP iniciuje platbu z účtu klienta v jeho banke na základe jeho súhlasu.",
+      "c) Banka, ktorá vedie účet klienta, sa v PSD2 označuje ako ASPSP.",
+      "d) AISP môže bez súhlasu klienta voľne presúvať peniaze medzi jeho účtami."
+    ],
+    a: "a), b), c)"
+  },
+  {
+    id: 168,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo znamená settlement?",
+    options: [
+      "a) Overenie PIN kódu.",
+      "b) Vydanie novej karty.",
+      "c) Zaúčtovanie transakcie.",
+      "d) Zablokovanie karty."
+    ],
+    a: "c)"
+  },
+  {
+    id: 169,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Aké bezpečnostné opatrenie sa podľa prezentácie využíva pri procese vydávania platobných kariet?",
+    options: [
+      "a) Vydávanie kariet prebieha v izolovaných miestnostiach označovaných ako HSA (High Security Area).",
+      "b) Vydávanie kariet prebieha výhradne prostredníctvom verejne dostupných cloudových služieb.",
+      "c) Bezpečnostné opatrenia sa uplatňujú až po doručení platobnej karty zákazníkovi.",
+      "d) Proces vydávania kariet nevyžaduje oddelené zabezpečené priestory."
+    ],
+    a: "a"
+  },
+  {
+    id: 170,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Pri ktorom type autorizácie kartovej platby preberá kartová schéma autorizáciu v prípade výpadku vydavateľa karty (Issuer)?",
+    options: [
+      "a) On-us",
+      "b) Not-on-us",
+      "c) Stand-in",
+      "d) CNP"
+    ],
+    a: "c)"
+  },
+  {
+    id: 171,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo znamená autorizácia platby?",
+    options: [
+      "a) Fyzický prevod peňazí medzi bankami.",
+      "b) Overenie a schválenie alebo zamietnutie transakcie.",
+      "c) Vytvorenie bankového účtu.",
+      "d) Vystavenie účtenky."
+    ],
+    a: "b"
+  },
+  {
+    id: 172,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Vyberte pravdivé tvrdenia o výrobe a dodávke platobných kariet.",
+    options: [
+      "a) Vydávanie kariet prebieha v izolovaných miestnostiach – HSA (High Security Area).",
+      "b) Pri bezkartovom (cardless) dodávaní sa karta do zariadenia nahrá online, tzv. OTA (Over-the-air).",
+      "c) PIN sa klientovi môže doručiť formou PINprint, cez SMS alebo cez web.",
+      "d) Personalizácia karty (Perso) prebieha až po doručení karty klientovi.",
+      "e) Platobné karty vyrába a personalizuje priamo kartová schéma."
+    ],
+    a: "a), b), c)"
+  },
+  {
+    id: 173,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Čo v ekosystéme kartových platieb (Four-Party Scheme) označujú pojmy Issuer a Acquirer?",
+    options: [
+      "a) Issuer je banka, ktorá vydala platobnú kartu držiteľovi, zatiaľ čo Acquirer je banka alebo inštitúcia obchodníka, ktorá spracováva kartovú transakciu na termináli.",
+      "b) Issuer je spoločnosť prevádzkujúca platobný terminál, zatiaľ čo Acquirer je výrobca čipov do platobných kariet.",
+      "c) Issuer je štátna centrálna banka a Acquirer je zákazník nakupujúci v e-shope.",
+      "d) Issuer je softvér v mobilnom telefóne a Acquirer je účtovný systém obchodníka.",
+      "e) Oba pojmy označujú tú istú inštitúciu."
+    ],
+    a: "a"
+  },
+  {
+    id: 174,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Overenie PIN kódu sa delí na:",
+    options: [
+      "a) Online a offline.",
+      "b) Closed-loop a open-loop.",
+      "c) Kontaktné a bezkontaktné.",
+      "d) Domáce a medzinárodné."
+    ],
+    a: "a"
+  },
+  {
+    id: 175,
+    date: "",
+    lecture: "(E) Payments",
+    q: "Vydavateľ karty má výpadok. Kto môže pri stand-in autorizácii rozhodnúť o schválení transakcie?",
+    options: [
+      "A) Kartová schéma.",
+      "B) Obchodník.",
+      "C) Platobný terminál.",
+      "D) Držiteľ karty."
+    ],
+    a: "A"
+  },
+  {
+    id: 176,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo znamená pojem reskilling v súvislosti s vývojom pracovného trhu?",
+    options: [
+      "a) Pravidelné zvyšovanie platu na základe pracovných skúseností.",
+      "b) Získavanie nových zručností s cieľom vykonávať inú pracovnú pozíciu.",
+      "c) Automatické nahradenie zamestnanca umelou inteligenciou."
+    ],
+    a: "b)"
+  },
+  {
+    id: 177,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo očakávajú IT firmy od absolventa?",
+    options: [
+      "a) Záujem o moderné technológie (napr. cloud, kontajnery, práca s AI agentmi).",
+      "b) Komunikáciu s analytikmi a testermi a ochotu pýtať sa a pomáhať kolegom.",
+      "c) Niekoľkoročnú prax v produkčných projektoch.",
+      "d) Dôkladnú znalosť jedného frameworku bez záujmu o ďalšie."
+    ],
+    a: "a), b)"
+  },
+  {
+    id: 178,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktoré informácie má recruiter vedieť pri rýchlom prezeraní CV ľahko nájsť?",
+    options: [
+      "A) Rodinný stav a presnú adresu.",
+      "B) Kompletný zoznam záujmov a osobných vlastností.",
+      "C) Všetky technológie, s ktorými sa uchádzač niekedy stretol.",
+      "D) Vzdelanie, konkrétnu prax a príklady projektov."
+    ],
+    a: "D"
+  },
+  {
+    id: 179,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Kandidátovi na pohovore do IT firmy búši srdce a potia sa mu ruky. Ktoré tvrdenia sú podľa prednášky správne?",
+    options: [
+      "a) Človek oproti nemu vidí z jeho nervozity zvyčajne menej, než kandidát sám cíti.",
+      "b) Nervozita pred pohovorom je bežná, podobne ako pred skúškou alebo prezentáciou.",
+      "c) S každým ďalším pohovorom býva nervozita menšia, lebo neznáme sa mení na známe.",
+      "d) Nervozita automaticky znamená, že kandidát na pohovore neuspeje."
+    ],
+    a: "a), b), c)"
+  },
+  {
+    id: 180,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo vyjadruje pojem ilúzia transparentnosti v kontexte pracovného pohovoru?",
+    options: [
+      "A) Uchádzač si myslí, že jeho vnútorný stav (napr. nervozita) je pre ostatných viditeľný oveľa viac, než v skutočnosti je.",
+      "B) Uchádzač si myslí, že firma zverejňuje všetky informácie o platoch a benefitoch.",
+      "C) Personalista predpokladá, že uchádzač pozná všetky interné procesy firmy.",
+      "D) Uchádzač preceňuje, koľko technických otázok dostane na pohovore."
+    ],
+    a: "A"
+  },
+  {
+    id: 181,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo sú soft skills?",
+    options: [
+      "A) Technické a odborné znalosti potrebné na konkrétne povolanie.",
+      "B) Osobnostné a sociálne zručnosti, ako je komunikácia, tímová spolupráca či prispôsobivosť, ktoré sa dajú uplatniť v rôznych profesiách.",
+      "C) Formálne vzdelanie a certifikáty, ktoré zamestnávateľ vyžaduje pri prijatí.",
+      "D) Zručnosti na prácu so softvérom a aplikáciami."
+    ],
+    a: "B)"
+  },
+  {
+    id: 182,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktoré správanie uchádzača môže znížiť jeho šance na prijatie napriek výborným odborným znalostiam?",
+    options: [
+      "A) Priznanie nedostatku skúseností s konkrétnou technológiou.",
+      "B) Kladenie otázok týkajúcich sa fungovania tímu.",
+      "C) Prejavovanie záujmu o ďalšie vzdelávanie.",
+      "D) Prezentovanie vlastných úspechov spôsobom, ktorý naznačuje nadradenosť nad ostatnými."
+    ],
+    a: "D"
+  },
+  {
+    id: 183,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Prečo je dôležité udržiavať očný kontakt počas pohovoru?",
+    options: [
+      "A) Pretože jeho absencia vždy znamená, že kandidát klame.",
+      "B) Pretože podporuje prirodzenú komunikáciu a prejavuje záujem.",
+      "C) Pretože nahrádza potrebu verbálnej komunikácie.",
+      "D) Pretože personalista hodnotí iba neverbálne prejavy."
+    ],
+    a: "B"
+  },
+  {
+    id: 184,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Prečo je dôležité si ciele pri zaškolení zapísať?",
+    options: [
+      "a) Ciele, ktoré máme iba v hlave, často nevedú k výsledku a ťažšie sa dosahujú.",
+      "b) Zapísaním sa ciele „zhmotnia“ a dá sa sledovať ich plnenie.",
+      "c) Zapísané ciele sú pre firmu právne záväzné.",
+      "d) Bez zapísaných cieľov nemôže zamestnanec dostať výplatu."
+    ],
+    a: "a), b)"
+  },
+  {
+    id: 185,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktorý krok výberového konania na IT pozíciu je nevyhnutný?",
+    options: [
+      "A) Životopis (CV).",
+      "B) Live coding.",
+      "C) Psychologické testy.",
+      "D) Žiadny z uvedených krokov nie je univerzálne nevyhnutný – závisí od pozície a firmy."
+    ],
+    a: "A"
+  },
+  {
+    id: 186,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ste na pohovore a položia vám otázku, na ktorú nepoznáte odpoveď. Ktorá reakcia alebo reakcie sú pozitívne?",
+    options: [
+      "a) Povedať „Neviem“ a byť ticho.",
+      "b) Vyžiadať si hlbší kontext.",
+      "c) Uvažovať nahlas nad danou otázkou aj keď nepoznám odpoveď."
+    ],
+    a: "b), c)"
+  },
+  {
+    id: 187,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Prečo je dôležité mať životopis (CV), ktorý sa dá prečítať za 10 sekúnd?",
+    options: [
+      "A) Aby životopis obsahoval čo najmenej informácií.",
+      "B) Aby uchádzač nemusel uvádzať svoje skúsenosti.",
+      "C) Aby personalista rýchlo našiel najdôležitejšie informácie, zručnosti a skúsenosti uchádzača.",
+      "D) Aby životopis neobsahoval žiadne technické znalosti."
+    ],
+    a: "C"
+  },
+  {
+    id: 188,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Prečo je na pohovore výhodné premýšľať nahlas?",
+    options: [
+      "a) Interviewer vidí tvoj postup riešenia.",
+      "b) Pohovor tak prebehne rýchlejšie.",
+      "c) Interviewer ti tak skôr prezradí správnu odpoveď."
+    ],
+    a: "a"
+  },
+  {
+    id: 189,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo je typické pre štruktúrovaný pracovný pohovor?",
+    options: [
+      "a) Každý uchádzač dostáva vopred presne definovaný okruh a poradie otázok pre objektívne porovnanie.",
+      "b) Rozhovor nemá žiadnu osnovu a otázky vznikajú spontánne.",
+      "c) Uchádzač počas neho vôbec nehovorí a iba vypĺňa online formulár."
+    ],
+    a: "a)"
+  },
+  {
+    id: 190,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Aký je vhodný štýl odpovedí na otázky počas pohovoru?",
+    options: [
+      "a) Čo najkratšie, ideálne jednoslovné.",
+      "b) Stručné a výstižné.",
+      "c) Rozsiahle a komplexné."
+    ],
+    a: "b"
+  },
+  {
+    id: 191,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktoré informácie je vhodné zdôrazniť v životopise?",
+    options: [
+      "A) Dlhý osobný opis a všeobecné vlastnosti.",
+      "B) Jasnú štruktúru, vzdelanie, konkrétnu prax a príklady projektov.",
+      "C) Iba zoznam absolvovaných predmetov.",
+      "D) Čo najviac textu bez ohľadu na prehľadnosť."
+    ],
+    a: "B)"
+  },
+  {
+    id: 192,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo najlepšie vystihuje „Haló“ efekt pri pracovnom pohovore?",
+    options: [
+      "a) Tendencia hodnotiť kandidáta na základe jednej výraznej vlastnosti, ktorá ovplyvňuje celkové vnímanie jeho schopností a osobnosti.",
+      "b) Situácia, keď kandidát svojou nervozitou ovplyvní náladu celého pohovoru.",
+      "c) Tendencia recruitera uprednostňovať kandidátov s najdlhšou pracovnou praxou.",
+      "d) Efekt, pri ktorom kandidát preceňuje, ako veľmi ostatní vnímajú jeho nervozitu."
+    ],
+    a: "a)"
+  },
+  {
+    id: 193,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo z týchto možností je pri písaní CV na IT pozíciu ZLÉ?",
+    options: [
+      "a) Uvediem všetky zručnosti, ktoré viem, aj tie nerelevantné.",
+      "b) Menej je viac – stručné body a skratkové slová k relevantným technológiám.",
+      "c) Pri projektoch uvediem svoju konkrétnu rolu a výsledky, ktoré viem pri pohovore obhájiť.",
+      "d) CV prispôsobím konkrétnej pozícii podľa inzerátu."
+    ],
+    a: "a"
+  },
+  {
+    id: 194,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo je prvým krokom pri uchádzaní sa o prácu v IT firme?",
+    options: [
+      "a) Psychologický test.",
+      "b) Zaslanie CV.",
+      "c) Technická úloha.",
+      "d) Ponuka."
+    ],
+    a: "b"
+  },
+  {
+    id: 195,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo by mal obsahovať scenár, ktorý si uchádzač pripraví pred pohovorom?",
+    options: [
+      "a) Predstavenie, projekty a otázky.",
+      "b) Iba zoznam požadovaného platu.",
+      "c) Iba životopis prečítaný nahlas.",
+      "d) Kritiku konkurenčných firiem."
+    ],
+    a: "a)"
+  },
+  {
+    id: 196,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Pri akej miere istoty výsledku je podľa výskumu (de Berker a kol., 2016) spomínaného na prednáške stres najvyšší?",
+    options: [
+      "a) Keď je isté, že nepríjemná udalosť nenastane.",
+      "b) Keď je šanca 50 : 50.",
+      "c) Keď je isté, že nepríjemná udalosť nastane."
+    ],
+    a: "b"
+  },
+  {
+    id: 197,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo zaberá proti nervozite pred prvým pohovorom?",
+    options: [
+      "a) Rozdýchať sa.",
+      "b) Napísať si scenár, čo chcem povedať dopredu.",
+      "c) Mať pri sebe vytlačený vlastný životopis."
+    ],
+    a: "b"
+  },
+  {
+    id: 198,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktoré z nasledujúcich odporúčaní patria podľa prednášky medzi zásady dobrého pohovoru?",
+    options: [
+      "a) Príď na čas a udržuj očný kontakt.",
+      "b) Naštuduj si firmu vopred.",
+      "c) Pýtaj sa, napr. ako vyzerá prvý mesiac alebo ako funguje code review.",
+      "d) Odpovedaj čo najstručnejšie, ideálne jedným slovom."
+    ],
+    a: "a), b), c)"
+  },
+  {
+    id: 199,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Prečo sú podľa prednášky dôležité prvé 2 minúty pohovoru?",
+    options: [
+      "a) Počas nich sa rieši plat.",
+      "b) Vieš sa na ne pripraviť na 100 % a vytvoria tvoj základný obraz, ktorý sa potom ťažko mení.",
+      "c) Personalista ich nehodnotí.",
+      "d) Počas nich prebieha technický test."
+    ],
+    a: "b)"
+  },
+  {
+    id: 200,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo je najlepšie urobiť na pohovore, ak nepoznáš odpoveď na otázku?",
+    options: [
+      "A) Povedať nahlas to, čo o téme vieš, a premýšľať nahlas.",
+      "B) Snažiť sa otázku zahovoriť a zmeniť tému.",
+      "C) Povedať iba „neviem“ a zostať potichu."
+    ],
+    a: "A"
+  },
+  {
+    id: 201,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo ti najlepšie pomôže zbaviť sa strachu a stresu pred osobným pohovorom do IT firmy?",
+    options: [
+      "a) Večer pred stretnutím si do noci opakovať stovky teoretických poučiek.",
+      "b) Dôkladne sa vopred pripraviť a chodiť na viacero pohovorov, aby si si na túto situáciu zvykol.",
+      "c) Ísť na pohovor úplne bez prípravy.",
+      "d) Snažiť sa počas celého rozhovoru tváriť, že ti na výsledku vôbec nezáleží."
+    ],
+    a: "b)"
+  },
+  {
+    id: 202,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo si podľa prednášky recruiter neodvodí o pasívnom uchádzačovi?",
+    options: [
+      "a) Že si nebude pýtať spätnú väzbu.",
+      "b) Že nezapadne do tímu.",
+      "c) Že bude príliš dominantný a bude moc kritizovať kolegov.",
+      "d) Že bude robiť chyby, lebo sa bojí pýtať."
+    ],
+    a: "c"
+  },
+  {
+    id: 203,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Recruiter má na prvé prezretie životopisu približne 6–10 sekúnd. Ktoré informácie by preto mali byť v životopise ľahko viditeľné?",
+    options: [
+      "A) Vzdelanie, konkrétna prax vo firmách a príklady projektov, pričom životopis má mať prehľadnú štruktúru.",
+      "B) Dlhý motivačný text a všeobecný opis osobnostných vlastností.",
+      "C) Osobné záujmy, fotografia a podrobný opis každého absolvovaného predmetu.",
+      "D) Zoznam všetkých technológií bez rozdelenia podľa skúseností a úrovne znalostí."
+    ],
+    a: "A)"
+  },
+  {
+    id: 204,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Aké všetky očakávania majú firmy od absolventov?",
+    options: [
+      "a) Byť pokročilý v Angular.",
+      "b) Záujem o nové technológie.",
+      "c) Schopnosť spolupráce v rámci tímu.",
+      "d) Byť plne schopný začať pracovať bez zaúčania."
+    ],
+    a: "b), c)"
+  },
+  {
+    id: 205,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Koľko sekúnd strávi priemerne HR nad CV, kým sa rozhodne, že bude pokračovať v čítaní ďalej?",
+    options: [
+      "a) 6–10 sekúnd.",
+      "b) 0 sekúnd (spracováva LLM).",
+      "c) 1–3 minúty."
+    ],
+    a: "a)"
+  },
+  {
+    id: 206,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo nechceme v CV naozaj robiť?",
+    options: [
+      "a) Neprofesionálna fotka (napr. z fitka).",
+      "b) Úplne AI vygenerované CV (AI slop).",
+      "c) Manuálne alebo ručne písané CV.",
+      "d) Čierny text na bielom pozadí.",
+      "e) Jasné farebné rozlíšenie a štruktúrovanie."
+    ],
+    a: "a), b), c), d)"
+  },
+  {
+    id: 207,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Vyberte pravdivé tvrdenia o trhu práce v IT v roku 2026 podľa prednášky.",
+    options: [
+      "a) Na jednu IT ponuku prišlo v roku 2026 v priemere 26 reakcií (v roku 2024 to bolo 15).",
+      "b) Počet IT ponúk vhodných pre absolventov klesol oproti roku 2025 o 16 %.",
+      "c) Počet IT ponúk vhodných pre absolventov oproti roku 2025 vzrástol o 16 %.",
+      "d) Konkurencia na juniorské pozície v IT klesá."
+    ],
+    a: "a), b)"
+  },
+  {
+    id: 208,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo firmy najčastejšie očakávajú od junior IT kandidáta?",
+    options: [
+      "a) Dokonalú znalosť všetkých technológií používaných vo firme.",
+      "b) Schopnosť samostatne navrhovať komplexnú softvérovú architektúru.",
+      "c) Základné technické znalosti, ochotu učiť sa, schopnosť spolupracovať a otvorenosť voči využívaniu nových technológií vrátane AI.",
+      "d) Niekoľkoročné skúsenosti s komerčnými projektmi."
+    ],
+    a: "c"
+  },
+  {
+    id: 209,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Ktorá kombinácia hodnotiacich kritérií najkomplexnejšie vystihuje účel technického pohovoru typu Live Coding?",
+    options: [
+      "A) Rýchlosť implementácie, syntaktická správnosť a znalosť vývojových nástrojov.",
+      "B) Funkčnosť riešenia, dodržiavanie konvencií a rozsah znalostí programovacieho jazyka.",
+      "C) Korektnosť riešenia, algoritmická efektivita a schopnosť zdôvodniť zvolený postup.",
+      "D) Modularita zdrojového kódu a využitie návrhových vzorov."
+    ],
+    a: "C"
+  },
+  {
+    id: 210,
+    date: "",
+    lecture: "(F) Interview - téma interview/práca, nie Softec",
+    q: "Čo najviac pomáha personalistovi pri rýchlom prečítaní životopisu?",
+    options: [
+      "A) Podrobný súvislý text bez členenia na sekcie.",
+      "B) Chronologický opis všetkých udalostí zo života uchádzača.",
+      "C) Prehľadná štruktúra a zvýraznenie podstatných informácií.",
+      "D) Používanie čo najväčšieho počtu odborných skratiek."
+    ],
+    a: "C"
+  }
+
 ];
 
 
