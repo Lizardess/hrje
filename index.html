@@ -337,6 +337,15 @@
     .test-actions{display:flex;gap:10px;margin-top:14px}
     .test-actions button{flex:1}
 
+    .meta-right{display:flex;align-items:center;gap:10px}
+    .flag-btn{background:transparent;color:var(--text-muted);border:1px solid var(--border);padding:4px 12px;border-radius:999px;font-size:.8rem;font-weight:600;cursor:pointer;transition:all .15s}
+    .flag-btn:hover{border-color:#fbbf24;color:#fbbf24}
+    .flag-btn.active{background:rgba(251,191,36,.15);border-color:#fbbf24;color:#fbbf24}
+    .deck-card.flagged-deck{border-color:#fbbf24;grid-column:1 / -1}
+    .deck-card.flagged-deck .deck-date{color:#fbbf24}
+    .deck-card.disabled{opacity:.55;cursor:default}
+    .deck-card.disabled:hover{transform:none;border-color:#fbbf24;background:var(--surface)}
+
     @media (max-width: 540px) {
       .rating-buttons { grid-template-columns: repeat(2, 1fr); }
       .flashcard { padding: 20px; }
@@ -380,7 +389,10 @@
         <div>
           <div class="card-meta">
             <span id="cardLecture">Prednáška</span>
-            <span id="cardDate">Dátum</span>
+            <div class="meta-right">
+              <span id="cardDate">Dátum</span>
+              <button class="flag-btn" id="flagBtn" type="button" title="Označiť / odznačiť otázku (F)">☆ Označiť</button>
+            </div>
           </div>
           <div class="question-text" id="questionText"></div>
           <div class="options-box" id="optionsBox"></div>
@@ -416,7 +428,7 @@
 
       <div class="flashcard finished-box hidden" id="finishedBox">
         <h2>🎉 Balíček dokončený!</h2>
-        <p>Prešiel si všetky kartičky pre tento dátum.</p>
+        <p id="finishedText">Prešiel si všetky kartičky pre tento dátum.</p>
         <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
           <button class="btn" id="restartDeckBtn">Trénovať tento dátum znova</button>
 
@@ -3786,6 +3798,7 @@
     const STORAGE_KEY = "anki_lecture_progress_v1";
 
     let progress = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{"mastered":[],"ratings":{}}');
+    if (!Array.isArray(progress.flagged)) progress.flagged = [];
 
     let currentDeckCards = [];
     let queue = [];
@@ -3795,6 +3808,7 @@
     let studyMode = "learning";
     let selectedAnswers = [];
     let testAnswered = false;
+    let flaggedMode = false;
 
 
     // =====================================================
@@ -3829,6 +3843,7 @@
     const queueBadge = document.getElementById("queueBadge");
     const progressBar = document.getElementById("progressBar");
     const totalBadge = document.getElementById("totalBadge");
+    const flagBtn = document.getElementById("flagBtn");
 
 
     // =====================================================
@@ -3838,6 +3853,24 @@
     function saveProgress() {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(progress));
     }
+
+    // Označovanie otázok
+    function updateFlagBtn() {
+      const on = !!currentCard && progress.flagged.includes(currentCard.id);
+      flagBtn.classList.toggle("active", on);
+      flagBtn.textContent = on ? "⭐ Označené" : "☆ Označiť";
+    }
+
+    function toggleFlag() {
+      if (!currentCard) return;
+      const i = progress.flagged.indexOf(currentCard.id);
+      if (i === -1) progress.flagged.push(currentCard.id);
+      else progress.flagged.splice(i, 1);
+      saveProgress();
+      updateFlagBtn();
+    }
+
+    flagBtn.addEventListener("click", () => { toggleFlag(); flagBtn.blur(); });
 
 
     // =====================================================
@@ -3877,6 +3910,21 @@
 
     function renderDecks() {
       decksGrid.innerHTML = "";
+
+      const flaggedCards = CARDS_DATA.filter(card => progress.flagged.includes(card.id));
+      const flaggedDeck = document.createElement("div");
+      flaggedDeck.className = "deck-card flagged-deck" + (flaggedCards.length ? "" : " disabled");
+      flaggedDeck.innerHTML = `
+        <div>
+          <div class="deck-date">⭐ Označené otázky</div>
+          <div class="deck-topics">${flaggedCards.length
+            ? "Trénuj len otázky, ktoré si si označil, zo všetkých dátumov."
+            : "Zatiaľ nemáš žiadne označené otázky. Pri učení alebo teste klikni na „☆ Označiť“ (alebo stlač F)."}</div>
+        </div>
+        <div class="deck-footer"><span>${flaggedCards.length} kartičiek</span></div>
+      `;
+      if (flaggedCards.length) flaggedDeck.addEventListener("click", () => startDeck(null, flaggedCards));
+      decksGrid.appendChild(flaggedDeck);
 
       const dates = [...new Set(CARDS_DATA.map(card => card.date))];
 
@@ -3927,8 +3975,9 @@
     // 7. SPUSTENIE BALÍČKA
     // =====================================================
 
-    function startDeck(date) {
-      currentDeckCards = CARDS_DATA.filter(card => card.date === date);
+    function startDeck(date, customCards) {
+      flaggedMode = Array.isArray(customCards);
+      currentDeckCards = flaggedMode ? [...customCards] : CARDS_DATA.filter(card => card.date === date);
 
       queue = shuffleArray(currentDeckCards);
 
@@ -3986,6 +4035,7 @@
       cardLecture.textContent = currentCard.lecture;
       cardDate.textContent = formatDate(currentCard.date);
       questionText.textContent = currentCard.q;
+      updateFlagBtn();
       answerText.textContent = getCorrectAnswerText(currentCard);
       noteText.textContent = currentCard.note || "";
       answerSection.classList.toggle("hidden", studyMode !== "learning");
@@ -4163,6 +4213,12 @@
 
       progressBar.style.width = "100%";
       queueBadge.textContent = "Zostáva: 0";
+      document.getElementById("finishedText").textContent = flaggedMode
+        ? "Prešiel si všetky označené kartičky."
+        : "Prešiel si všetky kartičky pre tento dátum.";
+      document.getElementById("restartDeckBtn").textContent = flaggedMode
+        ? "Trénovať označené znova"
+        : "Trénovať tento dátum znova";
 
       renderDecks();
     }
@@ -4173,6 +4229,7 @@
     // =====================================================
 
     document.getElementById("restartDeckBtn").addEventListener("click", () => {
+      if (flaggedMode) currentDeckCards = CARDS_DATA.filter(card => progress.flagged.includes(card.id));
       queue = shuffleArray(currentDeckCards);
 
       completed = 0;
@@ -4220,7 +4277,8 @@
 
       progress = {
         mastered: [],
-        ratings: {}
+        ratings: {},
+        flagged: progress.flagged
       };
 
       saveProgress();
@@ -4256,6 +4314,11 @@
           showAnswer();
         }
 
+        return;
+      }
+
+      if (event.key && event.key.toLowerCase() === "f" && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        if (!cardContainer.classList.contains("hidden")) toggleFlag();
         return;
       }
 
